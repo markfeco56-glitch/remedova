@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="شركة متخصصة في تقديم الخدمات الطبية الرياضية وتأمين البطولات والطب المهني للمواقع الإنشائية والبترولية والعيادات الطبية للفنادق والسياحة.">
+  <title>REMEDOVA | رعاية طبية رياضية ومهنية وسياحية</title>
+  <meta name="theme-color" content="#102B4E">
+  <script>try{if(sessionStorage.getItem("rm_loaded"))document.documentElement.classList.add("no-loader")}catch(e){}</script>
+  <noscript><style>.brand-loader{display:none!important}</style></noscript>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/logo/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+  <meta property="og:title" content="REMEDOVA Medical Services">
+  <meta property="og:image" content="assets/logo/remedova-logo.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Brand loading screen (first visit per session) -->
+  <div class="brand-loader" id="brandLoader" aria-hidden="true">
+    <div class="brand-loader__inner">
+      <div class="logo3d logo3d--loader" data-logo3d data-front="assets/logo/remedova-logo.webp" data-edge="assets/logo/remedova-logo-edge.webp">
+        <img class="logo3d__static" src="assets/logo/remedova-logo.webp" alt="" width="785" height="663">
+      </div>
+      <div class="brand-loader__bar"><span></span></div>
+    </div>
+  </div>
+
+  <!-- Top Utility Bar -->
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <div class="topbar__info">
+        <a href="tel:+201000000000" class="topbar__item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <span data-i18n="topbarHotline">طوارئ واستشارات 24/7: +20 100 000 0000</span>
+        </a>
+        <a href="mailto:info@pro-medservices.example" class="topbar__item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          <span data-i18n="topbarEmail">info@pro-medservices.example</span>
+        </a>
+      </div>
+      <div class="topbar__badge">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span data-i18n="topbarStatus">غرفة عمليات طبية جاهزة على مدار الساعة</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Corporate Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container navbar">
+      <a href="#home" class="brand" aria-label="REMEDOVA Medical Services">
+        <img class="brand__mark" src="assets/logo/remedova-mark.webp" alt="" width="59" height="54">
+        <span class="brand__text">
+          <span class="brand__name" data-i18n="brandWord">REMEDOVA</span>
+          <span class="brand__tagline" data-i18n="brandSub">للخدمات الطبية</span>
+        </span>
+      </a>
+
+      <nav aria-label="Main Navigation">
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="#home" class="nav-link is-active" data-i18n="navHome">الرئيسية</a></li>
+          <li><a href="#about" class="nav-link" data-i18n="navAbout">من نحن</a></li>
+          <li><a href="#services" class="nav-link" data-i18n="navServices">الخدمات الطبية</a></li>
+          <li><a href="#education" class="nav-link" data-i18n="navEducation">التثقيف الطبي</a></li>
+          <li><a href="#why-us" class="nav-link" data-i18n="navWhy">لماذا تختارنا</a></li>
+          <li><a href="#contact" class="nav-link" data-i18n="navContact">تواصل معنا</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="theme-switch" id="themeToggle" aria-label="Toggle Dark Mode" aria-pressed="false">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/>
+            <line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+          <span class="theme-switch__text" id="themeToggleText" data-i18n="themeDark">داكن</span>
+        </button>
+
+        <button type="button" class="lang-switch" id="langToggle" aria-label="Switch Language">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="2" y1="12" x2="22" y2="12"/>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+          <span data-i18n="langToggleText">English</span>
+        </button>
+
+        <button type="button" class="btn btn--primary btn--sm" data-open-consult data-i18n="navBookBtn">
+          احجز استشارتك
+        </button>
+
+        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle Menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="container hero__grid">
+        <div class="hero__content reveal">
+          <span class="hero__eyebrow">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+            </svg>
+            <span data-i18n="heroEyebrow">شريككم الاستراتيجي للرعاية الطبية المؤسسية</span>
+          </span>
+
+          <h1 class="hero__title" data-i18n="heroTitle">
+            حلول طبية متكاملة للأندية الرياضية والمنشآت البترولية والفنادق السياحية
+          </h1>
+
+          <p class="hero__desc" data-i18n="heroDesc">
+            نقدم منظومة خدمات طبية متخصصة بمعايير دولية تشمل الطب الرياضي، والتأمين الطبي للبطولات والفعاليات، والطب المهني للمواقع الإنشائية والبترولية، وإدارة العيادات الطبية الفندقية والسياحية.
+          </p>
+
+          <div class="hero__cta">
+            <button type="button" class="btn btn--primary" data-open-consult>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+              <span data-i18n="heroBtnConsult">احجز استشارتك</span>
+            </button>
+
+            <a href="#contact" class="btn btn--outline-white">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+              <span data-i18n="heroBtnContact">تواصل معنا</span>
+            </a>
+          </div>
+
+          <div class="hero__metrics">
+            <div>
+              <div class="hero__metric-value" data-i18n="heroStat1Value">24/7</div>
+              <div class="hero__metric-label" data-i18n="heroStat1Label">جاهزية واستجابة طارئة</div>
+            </div>
+            <div>
+              <div class="hero__metric-value" data-i18n="heroStat2Value">4</div>
+              <div class="hero__metric-label" data-i18n="heroStat2Label">قطاعات طبية متخصصة</div>
+            </div>
+            <div>
+              <div class="hero__metric-value" data-i18n="heroStat3Value">100%</div>
+              <div class="hero__metric-label" data-i18n="heroStat3Label">التزام بمعايير السلامة</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__visual reveal">
+          <div class="hero__brandcard">
+            <div class="logo3d logo3d--hero" data-logo3d data-front="assets/logo/remedova-logo.webp" data-edge="assets/logo/remedova-logo-edge.webp">
+              <img class="logo3d__static" src="assets/logo/remedova-logo.webp" alt="REMEDOVA Medical Services" width="785" height="663">
+            </div>
+          </div>
+          <div class="hero__image-frame">
+            <img src="assets/images/hero-medical.jpg" alt="REMEDOVA Corporate Medical Command Center">
+          </div>
+          <div class="hero__floating-card">
+            <div class="hero__floating-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="M9 12l2 2 4-4"/>
+              </svg>
+            </div>
+            <div>
+              <div class="hero__floating-title" data-i18n="heroFloatTitle">تغطية طبية معتمدة وميدانية</div>
+              <div class="hero__floating-sub" data-i18n="heroFloatSub">أطقم طبية متكاملة وسيارات إسعاف مجهزة</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brief Services Overview (Home Page) -->
+    <div class="overview-strip">
+      <div class="container">
+        <div class="overview-grid">
+          <article class="overview-card reveal">
+            <div class="overview-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 3a9 9 0 0 1 0 18M3 12h18"/>
+              </svg>
+            </div>
+            <h2 class="overview-card__title" data-i18n="overviewSportsTitle">الطب الرياضي</h2>
+            <p class="overview-card__desc" data-i18n="overviewSportsDesc">
+              كشوفات وفحوصات ما قبل المشاركة ومتابعة طبية شاملة للاعبي الأندية والأكاديميات.
+            </p>
+            <a href="#services" class="overview-card__link" data-jump-service="sports">
+              <span data-i18n="overviewMore">استعرض التفاصيل</span> &larr;
+            </a>
+          </article>
+
+          <article class="overview-card reveal">
+            <div class="overview-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M10 17h4V5H2v12h3"/>
+                <path d="M20 17h2v-3.34a4 4 0 0 0-1.17-2.83L19 9h-5v8h1"/>
+                <circle cx="7.5" cy="17.5" r="2.5"/>
+                <circle cx="17.5" cy="17.5" r="2.5"/>
+              </svg>
+            </div>
+            <h2 class="overview-card__title" data-i18n="overviewEventsTitle">تأمين البطولات والمباريات</h2>
+            <p class="overview-card__desc" data-i18n="overviewEventsDesc">
+              أطقم طبية ميدانية وسيارات إسعاف مجهزة ونقاط إسعافات أولية للفعاليات الرياضية.
+            </p>
+            <a href="#services" class="overview-card__link" data-jump-service="events">
+              <span data-i18n="overviewMore">استعرض التفاصيل</span> &larr;
+            </a>
+          </article>
+
+          <article class="overview-card reveal">
+            <div class="overview-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/>
+              </svg>
+            </div>
+            <h2 class="overview-card__title" data-i18n="overviewIndustrialTitle">المواقع الإنشائية والبترولية</h2>
+            <p class="overview-card__desc" data-i18n="overviewIndustrialDesc">
+              فحوصات مهنية وأطقم مواقع وتأمين طبي للمشروعات وفق أعلى معايير السلامة والتراخيص.
+            </p>
+            <a href="#services" class="overview-card__link" data-jump-service="industrial">
+              <span data-i18n="overviewMore">استعرض التفاصيل</span> &larr;
+            </a>
+          </article>
+
+          <article class="overview-card reveal">
+            <div class="overview-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 21h18"/>
+                <path d="M5 21V7l8-4v18"/>
+                <path d="M19 21V11l-6-4"/>
+                <path d="M9 9v.01M9 13v.01M9 17v.01"/>
+              </svg>
+            </div>
+            <h2 class="overview-card__title" data-i18n="overviewTourismTitle">الفنادق والسياحة</h2>
+            <p class="overview-card__desc" data-i18n="overviewTourismDesc">
+              عيادات طبية داخل الفنادق ورعاية متكاملة للسائح الأجنبي والتنسيق الطبي الفوري.
+            </p>
+            <a href="#services" class="overview-card__link" data-jump-service="tourism">
+              <span data-i18n="overviewMore">استعرض التفاصيل</span> &larr;
+            </a>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <!-- Brand Introduction -->
+    <section class="section brand-intro" id="brand">
+      <div class="container brand-intro__grid">
+        <div class="brand-intro__stage reveal">
+          <div class="brand-intro__disc" aria-hidden="true"></div>
+          <div class="logo3d logo3d--stage" data-logo3d data-front="assets/logo/remedova-logo.webp" data-edge="assets/logo/remedova-logo-edge.webp">
+            <img class="logo3d__static" src="assets/logo/remedova-logo.webp" alt="REMEDOVA Medical Services" width="785" height="663" loading="lazy">
+          </div>
+        </div>
+        <div class="brand-intro__text reveal">
+          <span class="section-badge" data-i18n="brandSecBadge">هويتنا</span>
+          <h2 class="section-title" data-i18n="brandSecTitle">REMEDOVA: رعاية طبية بمعايير عالمية</h2>
+          <p class="section-subtitle" data-i18n="brandSecText">يجمع شعارنا بين حرف R رمزاً للثقة والاستمرارية، وعصا الشفاء المجنحة رمز الطب، والشخصية الصاعدة التي تعبّر عن الأداء والتعافي. هوية واحدة تعكس التزامنا بتقديم رعاية طبية متكاملة للرياضة والمواقع المهنية والسياحة.</p>
+          <ul class="brand-intro__values">
+            <li><strong data-i18n="brandVal1T">حماية</strong><span data-i18n="brandVal1D">جاهزية طبية وإجراءات سلامة صارمة.</span></li>
+            <li><strong data-i18n="brandVal2T">ابتكار</strong><span data-i18n="brandVal2D">حلول طبية حديثة مدعومة بالتقنية.</span></li>
+            <li><strong data-i18n="brandVal3T">ثقة</strong><span data-i18n="brandVal3D">فرق مؤهلة والتزام موثّق بالمعايير.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section class="section section--gray" id="about">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-badge" data-i18n="aboutBadge">تعرف علينا</span>
+          <h2 class="section-title" data-i18n="aboutTitle">نبذة عن الشركة ورؤيتنا المؤسسية</h2>
+          <p class="section-subtitle" data-i18n="aboutSubtitle">
+            شركة رائدة في تقديم الحلول الطبية المتعاقدة والميدانية للمؤسسات الرياضية والصناعية والسياحية بأعلى درجات الانضباط والجودة.
+          </p>
+        </header>
+
+        <div class="about-top">
+          <div class="about-story reveal">
+            <h3 class="about-story__title" data-i18n="aboutStoryTitle">من نحن — نبذة عن الشركة</h3>
+            <p class="about-story__text" data-i18n="aboutStoryP1">
+              نحن شركة متخصصة في تصميم وإدارة وتشغيل الخدمات الطبية المتكاملة لقطاعات الرياضة، والطاقة والإنشاءات، والضيافة والسياحة. نعمل على سد الفجوة بين الرعاية السريرية المتقدمة والاحتياجات التشغيلية للمؤسسات الكبرى والأندية والمنتجعات.
+            </p>
+            <p class="about-story__text" data-i18n="aboutStoryP2">
+              تعتمد منهجيتنا على الجمع بين الكوادر الطبية المؤهلة، والتجهيزات الميدانية الحديثة، وبروتوكولات الاستجابة السريعة، لضمان بيئة آمنة ومستقرة للرياضيين والعاملين والزوار على حد سواء.
+            </p>
+          </div>
+
+          <div class="about-why-box reveal">
+            <div>
+              <h3 data-i18n="aboutWhyTitle">لماذا تختار خدماتنا؟</h3>
+              <ul class="about-why-list">
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="aboutWhy1">عقود تشغيل مرنة مصممة خصيصاً لطبيعة كل نادٍ أو موقع عمل أو منتجع فندقي.</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="aboutWhy2">تكامل كامل بين الفحص الوقائي، والتواجد الميداني، والإحالة السريعة للمستشفيات.</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="aboutWhy3">تقارير طبية دورية وموثقة تدعم إدارات السلامة المهنية والإدارات الرياضية.</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="aboutWhy4">التزام صارم بالاشتراطات الصحية واللوائح التنظيمية المحلية والدولية.</span>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <button type="button" class="btn btn--primary" data-open-consult data-i18n="aboutWhyCta">
+                اطلب عرضاً مؤسسياً
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-pillars">
+          <article class="pillar-card reveal">
+            <div class="pillar-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </div>
+            <h3 class="pillar-card__title" data-i18n="visionTitle">رؤيتنا</h3>
+            <p class="pillar-card__text" data-i18n="visionDesc">
+              أن نكون الشريك الطبي الأول والأكثر موثوقية للمؤسسات الرياضية والصناعية والفندقية في تقديم خدمات رعاية صحية ميدانية ووقائية بمعايير عالمية.
+            </p>
+          </article>
+
+          <article class="pillar-card reveal">
+            <div class="pillar-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+              </svg>
+            </div>
+            <h3 class="pillar-card__title" data-i18n="missionTitle">رسالتنا</h3>
+            <p class="pillar-card__text" data-i18n="missionDesc">
+              تقديم خدمات طبية آمنة، سريعة الاستجابة، ومبنية على الأدلة العلمية لحماية الأرواح، ودعم الأداء الرياضي والمهني، وتعزيز تجربة الضيوف والسياح.
+            </p>
+          </article>
+
+          <article class="pillar-card reveal">
+            <div class="pillar-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <circle cx="12" cy="12" r="6"/>
+                <circle cx="12" cy="12" r="2"/>
+              </svg>
+            </div>
+            <h3 class="pillar-card__title" data-i18n="goalsTitle">أهدافنا</h3>
+            <ul class="pillar-card__list">
+              <li data-i18n="goal1">رفع جاهزية السلامة الطبية في الملاعب والمواقع الصناعية والفنادق.</li>
+              <li data-i18n="goal2">تطبيق برامج الكشف المبكر والطب الوقائي للرياضيين والعاملين.</li>
+              <li data-i18n="goal3">تقليص زمن الاستجابة للحالات الطارئة إلى أدنى مستوى ممكن.</li>
+              <li data-i18n="goal4">نشر الوعي الصحي والتثقيف الطبي المبسط للمجتمع والمؤسسات.</li>
+            </ul>
+          </article>
+
+          <article class="pillar-card reveal">
+            <div class="pillar-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+              </svg>
+            </div>
+            <h3 class="pillar-card__title" data-i18n="valuesTitle">قيمنا</h3>
+            <ul class="pillar-card__list">
+              <li data-i18n="value1">الاحترافية والنزاهة الطبية في كل إجراء وتشخيص.</li>
+              <li data-i18n="value2">السلامة أولاً والالتزام الصارم بمعايير الجودة.</li>
+              <li data-i18n="value3">سرعة الاستجابة والجاهزية الميدانية الدائمة.</li>
+              <li data-i18n="value4">الإنسانية والشفافية في التعامل مع المرضى والشركاء.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Medical Services Section -->
+    <section class="section" id="services">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-badge" data-i18n="servicesBadge">خدماتنا المتخصصة</span>
+          <h2 class="section-title" data-i18n="servicesTitle">منظومة الخدمات الطبية المتكاملة</h2>
+          <p class="section-subtitle" data-i18n="servicesSubtitle">
+            نغطي أربعة قطاعات حيوية بحلول طبية مصممة بعناية لتلبية المتطلبات التنظيمية والعملية لكل قطاع.
+          </p>
+        </header>
+
+        <div class="filter-tabs" role="tablist" aria-label="Service Divisions Filter">
+          <button type="button" class="filter-tab is-active" data-service-filter="all" data-i18n="filterAll">جميع الخدمات</button>
+          <button type="button" class="filter-tab" data-service-filter="sports" data-i18n="filterSports">الطب الرياضي</button>
+          <button type="button" class="filter-tab" data-service-filter="events" data-i18n="filterEvents">تأمين البطولات</button>
+          <button type="button" class="filter-tab" data-service-filter="industrial" data-i18n="filterIndustrial">المواقع الإنشائية والبترولية</button>
+          <button type="button" class="filter-tab" data-service-filter="tourism" data-i18n="filterTourism">الفنادق والسياحة</button>
+        </div>
+
+        <div class="services-grid">
+          <!-- A. SPORTS MEDICINE -->
+          <article class="service-card reveal" data-category="sports">
+            <div class="service-card__media">
+              <img src="assets/images/sports-medicine.webp" alt="Sports Medicine Services" loading="lazy">
+              <span class="service-card__code" data-i18n="serviceATag">القطاع الأول • A</span>
+            </div>
+            <div class="service-card__body">
+              <div class="service-card__head">
+                <div class="service-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                  </svg>
+                </div>
+                <h3 class="service-card__title" data-i18n="serviceATitle">الخدمات الطبية الرياضية (Sports Medicine)</h3>
+              </div>
+              <p class="service-card__subtitle" data-i18n="serviceASub">
+                رعاية طبية ووقائية متخصصة للأندية والأكاديميات والمنتخبات الرياضية.
+              </p>
+              <ul class="service-card__list">
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="serviceA1">الكشف الطبي على لاعبي كرة القدم والأبطال داخل الأندية.</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="serviceA2">الفحوصات الطبية قبل المشاركة الرياضية (تقييم اللياقة والقلب والأداء).</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="serviceA3">المتابعة الطبية المستمرة للاعبين طوال الموسم الرياضي.</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="serviceA4">توفير الخدمات الطبية المتكاملة للأندية والأكاديميات الرياضية.</span>
+                </li>
+              </ul>
+              <div class="service-card__footer">
+                <button type="button" class="btn btn--outline-medical btn--sm" data-open-consult data-preset-service="sports" data-i18n="serviceBookCta">
+                  اطلب هذه الخدمة
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- B. SPORTS EVENTS MEDICAL COVERAGE -->
+          <article class="service-card reveal" data-category="events">
+            <div class="service-card__media">
+              <img src="assets/images/sports-events.jpg" alt="Ambulances on Standby for Sports Events Medical Coverage" loading="lazy">
+              <span class="service-card__code" data-i18n="serviceBTag">القطاع الثاني • B</span>
+            </div>
+            <div class="service-card__body">
+              <div class="service-card__head">
+                <div class="service-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M10 17h4V5H2v12h3"/>
+                    <path d="M20 17h2v-3.34a4 4 0 0 0-1.17-2.83L19 9h-5v8h1"/>
+                    <circle cx="7.5" cy="17.5" r="2.5"/>
+                    <circle cx="17.5" cy="17.5" r="2.5"/>
+                  </svg>
+                </div>
+                <h3 class="service-card__title" data-i18n="serviceBTitle">التأمين الطبي للبطولات والمباريات</h3>
+              </div>
+              <p class="service-card__subtitle" data-i18n="serviceBSub">
+                تغطية طبية شاملة للمنافسات المحلية والدولية والجماهير في الملاعب.
+              </p>
+              <ul class="service-card__list">
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="serviceB1">توفير أطقم طبية متكاملة ومؤهلة لإدارة الطوارئ الرياضية.</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="serviceB2">توفير سيارات الإسعاف المجهزة حسب طبيعة وحجم الفعالية.</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="serviceB3">التغطية الطبية الكاملة للمباريات والبطولات والمعسكرات.</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="serviceB4">الاستجابة الفورية للحالات الطارئة وإصابات الملاعب.</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="serviceB5">تجهيز نقاط الإسعافات الأولية الميدانية داخل مواقع الفعاليات.</span>
+                </li>
+              </ul>
+              <div class="service-card__footer">
+                <button type="button" class="btn btn--outline-medical btn--sm" data-open-consult data-preset-service="events" data-i18n="serviceBookCta">
+                  اطلب هذه الخدمة
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- C. INDUSTRIAL AND PETROLEUM MEDICAL SERVICES -->
+          <article class="service-card reveal" data-category="industrial">
+            <div class="service-card__media">
+              <img src="assets/images/industrial-medical.jpg" alt="Industrial and Petroleum Medical Services" loading="lazy">
+              <span class="service-card__code" data-i18n="serviceCTag">القطاع الثالث • C</span>
+            </div>
+            <div class="service-card__body">
+              <div class="service-card__head">
+                <div class="service-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  </svg>
+                </div>
+                <h3 class="service-card__title" data-i18n="serviceCTitle">الخدمات الطبية للمواقع الإنشائية والبترولية</h3>
+              </div>
+              <p class="service-card__subtitle" data-i18n="serviceCSub">
+                حلول الطب المهني وعيادات المواقع النائية والصناعية وفق معايير السلامة.
+              </p>
+              <ul class="service-card__list">
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="serviceC1">الكشف الطبي الدوري والابتدائي على العاملين والمهندسين.</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="serviceC2">الفحوصات الطبية المهنية وتقييم اللياقة لطبيعة العمل.</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="serviceC3">توفير الأطقم الطبية المقيمة والمناوبة للمواقع والمشروعات.</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="serviceC4">التأمين الطبي للمشروعات وتنسيق مسارات الرعاية العلاجية.</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="serviceC5">توفير خدمات الطوارئ الطبية وفقاً للمتطلبات والتراخيص المعتمدة.</span>
+                </li>
+              </ul>
+              <div class="service-card__footer">
+                <button type="button" class="btn btn--outline-medical btn--sm" data-open-consult data-preset-service="industrial" data-i18n="serviceBookCta">
+                  اطلب هذه الخدمة
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- D. HOTEL AND TOURISM MEDICAL SERVICES -->
+          <article class="service-card reveal" data-category="tourism">
+            <div class="service-card__media">
+              <img src="assets/images/tourism-medical.jpg" alt="Hotel and Tourism Medical Services" loading="lazy">
+              <span class="service-card__code" data-i18n="serviceDTag">القطاع الرابع • D</span>
+            </div>
+            <div class="service-card__body">
+              <div class="service-card__head">
+                <div class="service-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 21h18"/>
+                    <path d="M5 21V7l8-4v18"/>
+                    <path d="M19 21V11l-6-4"/>
+                  </svg>
+                </div>
+                <h3 class="service-card__title" data-i18n="serviceDTitle">الخدمات الطبية للفنادق والسياحة</h3>
+              </div>
+              <p class="service-card__subtitle" data-i18n="serviceDSub">
+                رعاية طبية فورية ومتعددة اللغات لنزلاء الفنادق والمنتجعات السياحية.
+              </p>
+              <ul class="service-card__list">
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="serviceD1">تقديم خدمات وتشغيل العيادات الطبية المتكاملة داخل الفنادق.</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="serviceD2">توفير الطاقم الطبي المؤهل للتعامل مع الحالات اليومية والطارئة.</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="serviceD3">تقديم الرعاية الطبية المتخصصة للسائح الأجنبي بأعلى مستوى ضيافة.</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="serviceD4">خدمات الاستشارات الطبية المباشرة والفورية داخل المنشأة الفندقية.</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="serviceD5">التنسيق المباشر مع الجهات الطبية والمستشفيات عند الحاجة للإحالة.</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="serviceD6">دعم خدمات الرعاية الصحية للسياح وتسهيل المتابعة أثناء الإقامة.</span>
+                </li>
+              </ul>
+              <div class="service-card__footer">
+                <button type="button" class="btn btn--outline-medical btn--sm" data-open-consult data-preset-service="tourism" data-i18n="serviceBookCta">
+                  اطلب هذه الخدمة
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Medical Education Section -->
+    <section class="section section--gray" id="education">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-badge" data-i18n="eduBadge">المعرفة والتوعية الصحية</span>
+          <h2 class="section-title" data-i18n="eduTitle">التثقيف والشروحات الطبية</h2>
+          <p class="section-subtitle" data-i18n="eduSubtitle">
+            تعرفوا على REMEDOVA وخدماتنا الطبية من خلال مجموعة من الفيديوهات التعريفية الاحترافية.
+          </p>
+        </header>
+
+        <div class="edu-toolbar">
+          <div class="edu-tabs" role="tablist" aria-label="Medical Education Categories">
+            <button type="button" class="edu-tab is-active" data-edu-tab="videos">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              <span data-i18n="eduTabVideos">فيديوهات تعريفية بالشركة</span>
+            </button>
+            <button type="button" class="edu-tab" data-edu-tab="articles">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              <span data-i18n="eduTabArticles">مقالات طبية</span>
+            </button>
+            <button type="button" class="edu-tab" data-edu-tab="tips">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a7 7 0 0 1 7 7c0 2.38-1.19 4.47-3 5.74V17a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-2.26C6.19 13.47 5 11.38 5 9a7 7 0 0 1 7-7z"/><path d="M9 21h6"/></svg>
+              <span data-i18n="eduTabTips">نصائح صحية</span>
+            </button>
+            <button type="button" class="edu-tab" data-edu-tab="awareness">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              <span data-i18n="eduTabAwareness">محتوى توعوي</span>
+            </button>
+          </div>
+
+          <span class="section-badge" data-i18n="eduVideoNote">أفلام تعريفية رسمية عن الشركة وخدماتها</span>
+        </div>
+
+        <div class="edu-panel is-active" data-edu-panel="videos">
+          <div class="videos-grid" id="videosGrid"></div>
+        </div>
+
+        <div class="edu-panel" data-edu-panel="articles">
+          <div class="articles-grid" id="articlesGrid"></div>
+        </div>
+
+        <div class="edu-panel" data-edu-panel="tips">
+          <div class="tips-grid" id="tipsGrid"></div>
+        </div>
+
+        <div class="edu-panel" data-edu-panel="awareness">
+          <div class="articles-grid" id="awarenessGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="section section--navy" id="why-us">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-badge" data-i18n="whyBadge">مزايا الشراكة معنا</span>
+          <h2 class="section-title" data-i18n="whyTitle">لماذا تختارنا المؤسسات والشركات؟</h2>
+          <p class="section-subtitle" data-i18n="whySubtitle">
+            نجمع بين الدقة الطبية والجاهزية اللوجستية لنمنح شركاءنا راحة البال والامتثال الكامل لمعايير السلامة.
+          </p>
+        </header>
+
+        <div class="why-grid">
+          <article class="why-card reveal">
+            <div class="why-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="8" r="7"/>
+                <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>
+              </svg>
+            </div>
+            <h3 class="why-card__title" data-i18n="why1Title">الاحترافية</h3>
+            <p class="why-card__desc" data-i18n="why1Desc">
+              حوكمة طبية واضحة وتوثيق دقيق وبروتوكولات عمل تتطابق مع معايير المؤسسات الدولية.
+            </p>
+          </article>
+
+          <article class="why-card reveal">
+            <div class="why-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              </svg>
+            </div>
+            <h3 class="why-card__title" data-i18n="why2Title">سرعة الاستجابة</h3>
+            <p class="why-card__desc" data-i18n="why2Desc">
+              أطقم ميدانية مستعدة للتدخل الفوري وإدارة الحالات الحرجة في الدقائق الذهبية الأولى.
+            </p>
+          </article>
+
+          <article class="why-card reveal">
+            <div class="why-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+              </svg>
+            </div>
+            <h3 class="why-card__title" data-i18n="why3Title">جودة الخدمات</h3>
+            <p class="why-card__desc" data-i18n="why3Desc">
+              تجهيزات طبية حديثة ومراجعة مستمرة لمؤشرات الأداء لضمان تجربة علاجية متميزة.
+            </p>
+          </article>
+
+          <article class="why-card reveal">
+            <div class="why-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+            </div>
+            <h3 class="why-card__title" data-i18n="why4Title">الكوادر الطبية المؤهلة</h3>
+            <p class="why-card__desc" data-i18n="why4Desc">
+              أطباء ومسعفون وممرضون ذوو خبرة عملية في الملاعب والمواقع الصناعية والفنادق.
+            </p>
+          </article>
+
+          <article class="why-card reveal">
+            <div class="why-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="M9 12l2 2 4-4"/>
+              </svg>
+            </div>
+            <h3 class="why-card__title" data-i18n="why5Title">الالتزام بمعايير السلامة</h3>
+            <p class="why-card__desc" data-i18n="why5Desc">
+              تطبيق صارم لإجراءات مكافحة العدوى والسلامة المهنية والتراخيص التنظيمية.
+            </p>
+          </article>
+
+          <article class="why-card reveal">
+            <div class="why-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+              </svg>
+            </div>
+            <h3 class="why-card__title" data-i18n="why6Title">حلول طبية مخصصة</h3>
+            <p class="why-card__desc" data-i18n="why6Desc">
+              برامج مرنة تناسب احتياجات الأندية الرياضية، شركات البترول والإنشاءات، والفنادق.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Us & Booking Section -->
+    <section class="section section--gray" id="contact">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-badge" data-i18n="contactBadge">ابدأ تواصلك الآن</span>
+          <h2 class="section-title" data-i18n="contactTitle">تواصل معنا واحجز استشارتك الطبية</h2>
+          <p class="section-subtitle" data-i18n="contactSubtitle">
+            فريقنا جاهز لاستقبال طلبات التعاقد المؤسسي، تغطية البطولات، تجهيز عيادات المواقع والفنادق، أو حجز استشارة طبية.
+          </p>
+        </header>
+
+        <div class="contact-grid">
+          <div class="contact-info reveal">
+            <a href="tel:+201000000000" class="contact-card">
+              <div class="contact-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+              </div>
+              <div>
+                <div class="contact-card__label" data-i18n="contactPhoneLabel">رقم الهاتف الموحد</div>
+                <div class="contact-card__value">+20 100 000 0000</div>
+              </div>
+            </a>
+
+            <a href="https://wa.me/201000000000" target="_blank" rel="noopener noreferrer" class="contact-card">
+              <div class="contact-card__icon contact-card__icon--wa" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                </svg>
+              </div>
+              <div>
+                <div class="contact-card__label" data-i18n="contactWaLabel">تواصل فوري عبر WhatsApp</div>
+                <div class="contact-card__value contact-card__value--text" data-i18n="contactWaValue">محادثة فورية عبر واتساب</div>
+              </div>
+            </a>
+
+            <a href="mailto:info@pro-medservices.example" class="contact-card">
+              <div class="contact-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="4" width="20" height="16" rx="2"/>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                </svg>
+              </div>
+              <div>
+                <div class="contact-card__label" data-i18n="contactEmailLabel">البريد الإلكتروني الرسمي</div>
+                <div class="contact-card__value">info@pro-medservices.example</div>
+              </div>
+            </a>
+
+            <div class="contact-card">
+              <div class="contact-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/>
+                  <polyline points="12 6 12 12 16 14"/>
+                </svg>
+              </div>
+              <div>
+                <div class="contact-card__label" data-i18n="contactHoursLabel">ساعات العمل والطوارئ</div>
+                <div class="contact-card__value contact-card__value--text" data-i18n="contactHoursValue">عمليات الطوارئ 24/7 • الإدارة: 9 صباحاً – 6 مساءً</div>
+              </div>
+            </div>
+
+            <div class="contact-card">
+              <div class="contact-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+              </div>
+              <div>
+                <div class="contact-card__label" data-i18n="contactLocationLabel">المقر الرئيسي</div>
+                <div class="contact-card__value contact-card__value--text" data-i18n="contactLocationValue">الحي الإداري والطبي – قابل للتخصيص حسب عنوان الشركة</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-form-wrap reveal">
+            <h3 data-i18n="formTitle">نموذج حجز استشارة أو طلب تعاقد</h3>
+            <p data-i18n="formSub">أدخل بياناتك وسيتواصل معك فريق التنسيق الطبي خلال أسرع وقت ممكن.</p>
+
+            <form id="contactForm" novalidate>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label" for="contactName" data-i18n="formName">الاسم الكامل *</label>
+                  <input type="text" id="contactName" name="fullName" class="form-control" required data-i18n-placeholder="formNamePh" placeholder="أدخل اسمك أو اسم المسؤول">
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="contactOrg" data-i18n="formOrg">اسم الجهة / النادي / الفندق / الشركة</label>
+                  <input type="text" id="contactOrg" name="organization" class="form-control" data-i18n-placeholder="formOrgPh" placeholder="اختياري">
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="contactPhone" data-i18n="formPhone">رقم الهاتف / WhatsApp *</label>
+                  <input type="tel" id="contactPhone" name="phone" class="form-control" required data-i18n-placeholder="formPhonePh" placeholder="+20 100 000 0000">
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="contactEmail" data-i18n="formEmail">البريد الإلكتروني</label>
+                  <input type="email" id="contactEmail" name="email" class="form-control" data-i18n-placeholder="formEmailPh" placeholder="name@company.com">
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="contactService" data-i18n="formService">نوع الخدمة المطلوبة *</label>
+                  <select id="contactService" name="service" class="form-control" required>
+                    <option value="" data-i18n="formOptSelect">اختر القطاع أو الخدمة...</option>
+                    <option value="sports" data-i18n="formOptSports">الخدمات الطبية الرياضية (أندية ولاعبين)</option>
+                    <option value="events" data-i18n="formOptEvents">التأمين الطبي للبطولات والمباريات</option>
+                    <option value="industrial" data-i18n="formOptIndustrial">الخدمات الطبية للمواقع الإنشائية والبترولية</option>
+                    <option value="tourism" data-i18n="formOptTourism">الخدمات الطبية للفنادق والسياحة</option>
+                    <option value="consult" data-i18n="formOptConsult">استشارة طبية عامة / تعاقد مؤسسي</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="contactDate" data-i18n="formDate">الموعد المفضل للتواصل</label>
+                  <input type="date" id="contactDate" name="preferredDate" class="form-control">
+                </div>
+
+                <div class="form-group form-group--full">
+                  <label class="form-label" for="contactMessage" data-i18n="formMessage">تفاصيل الطلب أو الاستشارة *</label>
+                  <textarea id="contactMessage" name="message" class="form-control" required data-i18n-placeholder="formMessagePh" placeholder="اكتب نبذة مختصرة عن احتياجكم الطبي أو موعد الفعالية أو موقع العمل..."></textarea>
+                </div>
+
+                <div class="form-group form-group--full">
+                  <button type="submit" class="btn btn--primary" data-i18n="formSubmit">إرسال الطلب وتأكيد الحجز</button>
+                </div>
+              </div>
+
+              <div class="form-feedback" id="contactFeedback" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#home" class="footer-logo" aria-label="REMEDOVA Medical Services">
+            <img src="assets/logo/remedova-logo.webp" alt="REMEDOVA Medical Services" width="230" height="194">
+          </a>
+          <p class="footer-brand__desc" data-i18n="footerDesc">
+            شركة متخصصة في تقديم الخدمات الطبية الرياضية، وتأمين البطولات، والطب المهني للمواقع الإنشائية والبترولية، والعيادات الفندقية والسياحية.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-title" data-i18n="footerQuickLinks">روابط سريعة</h3>
+          <ul class="footer-links">
+            <li><a href="#home" data-i18n="navHome">الرئيسية</a></li>
+            <li><a href="#about" data-i18n="navAbout">من نحن</a></li>
+            <li><a href="#education" data-i18n="navEducation">التثقيف الطبي</a></li>
+            <li><a href="#why-us" data-i18n="navWhy">لماذا تختارنا</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-title" data-i18n="footerDivisions">القطاعات الطبية</h3>
+          <ul class="footer-links">
+            <li><a href="#services" data-jump-service="sports" data-i18n="filterSports">الطب الرياضي</a></li>
+            <li><a href="#services" data-jump-service="events" data-i18n="filterEvents">تأمين البطولات</a></li>
+            <li><a href="#services" data-jump-service="industrial" data-i18n="filterIndustrial">المواقع الإنشائية والبترولية</a></li>
+            <li><a href="#services" data-jump-service="tourism" data-i18n="filterTourism">الفنادق والسياحة</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-title" data-i18n="footerDirectContact">التواصل المباشر</h3>
+          <ul class="footer-links">
+            <li><a href="tel:+201000000000">+20 100 000 0000</a></li>
+            <li><a href="https://wa.me/201000000000" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+            <li><a href="mailto:info@pro-medservices.example">info@pro-medservices.example</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span data-i18n="footerRights">© 2026 ريميدوفا للخدمات الطبية المتكاملة. جميع الحقوق محفوظة.</span>
+        <span data-i18n="footerNote">تصميم متوافق مع المعايير الطبية والمهنية العالمية — بيانات التواصل قابلة للتحديث المباشر.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Quick Actions (WhatsApp & Scroll To Top) -->
+  <div class="floating-actions">
+    <a href="https://wa.me/201000000000" target="_blank" rel="noopener noreferrer" class="fab fab--whatsapp" aria-label="WhatsApp">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+      </svg>
+    </a>
+    <button type="button" class="fab fab--top" id="backToTop" aria-label="Back to Top">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="18 15 12 9 6 15"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Consultation Booking Modal -->
+  <div class="modal" id="consultModal" aria-hidden="true" role="dialog" aria-labelledby="consultModalTitle">
+    <div class="modal__dialog">
+      <div class="modal__header">
+        <img class="modal__brand" src="assets/logo/remedova-mark.webp" alt="REMEDOVA" width="52" height="48">
+        <div>
+          <h3 class="modal__title" id="consultModalTitle" data-i18n="modalConsultTitle">احجز استشارتك الطبية الآن</h3>
+          <p class="modal__sub" data-i18n="modalConsultSub">
+            احصل على تقييم مبدئي مجاني لاحتياجات منشأتك أو ناديك أو احجز استشارة طبية متخصصة.
+          </p>
+        </div>
+        <button type="button" class="modal__close" data-close-modal aria-label="Close">✕</button>
+      </div>
+
+      <form id="consultForm" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label" for="modalName" data-i18n="formName">الاسم الكامل *</label>
+            <input type="text" id="modalName" name="fullName" class="form-control" required data-i18n-placeholder="formNamePh" placeholder="أدخل اسمك أو اسم المسؤول">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="modalPhone" data-i18n="formPhone">رقم الهاتف / WhatsApp *</label>
+            <input type="tel" id="modalPhone" name="phone" class="form-control" required data-i18n-placeholder="formPhonePh" placeholder="+20 100 000 0000">
+          </div>
+          <div class="form-group form-group--full">
+            <label class="form-label" for="modalService" data-i18n="formService">نوع الخدمة المطلوبة *</label>
+            <select id="modalService" name="service" class="form-control" required>
+              <option value="" data-i18n="formOptSelect">اختر القطاع أو الخدمة...</option>
+              <option value="sports" data-i18n="formOptSports">الخدمات الطبية الرياضية (أندية ولاعبين)</option>
+              <option value="events" data-i18n="formOptEvents">التأمين الطبي للبطولات والمباريات</option>
+              <option value="industrial" data-i18n="formOptIndustrial">الخدمات الطبية للمواقع الإنشائية والبترولية</option>
+              <option value="tourism" data-i18n="formOptTourism">الخدمات الطبية للفنادق والسياحة</option>
+              <option value="consult" data-i18n="formOptConsult">استشارة طبية عامة / تعاقد مؤسسي</option>
+            </select>
+          </div>
+          <div class="form-group form-group--full">
+            <label class="form-label" for="modalMessage" data-i18n="formMessage">تفاصيل الطلب أو الاستشارة *</label>
+            <textarea id="modalMessage" name="message" class="form-control" required data-i18n-placeholder="formMessagePh" placeholder="اكتب نبذة مختصرة..."></textarea>
+          </div>
+          <div class="form-group form-group--full">
+            <button type="submit" class="btn btn--primary" data-i18n="formSubmit">إرسال الطلب وتأكيد الحجز</button>
+          </div>
+        </div>
+        <div class="form-feedback" id="consultFeedback" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Article Reader Modal -->
+  <div class="modal" id="articleModal" aria-hidden="true" role="dialog" aria-labelledby="articleModalTitle">
+    <div class="modal__dialog">
+      <div class="modal__header">
+        <h3 class="modal__title" id="articleModalTitle"></h3>
+        <button type="button" class="modal__close" data-close-modal aria-label="Close">✕</button>
+      </div>
+      <div class="modal__body-text" id="articleModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Scripts (Pure Vanilla JS Only) -->
+  <script src="js/translations.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/brand.js" defer></script>
+</body>
+</html>
