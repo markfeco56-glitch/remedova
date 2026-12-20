@@ -37,6 +37,14 @@ serve(async (req) => {
     });
   }
 
+  const contentLength = Number(req.headers.get("content-length") || 0);
+  if (contentLength > 32768) {
+    return new Response(JSON.stringify({ ok: false, error: "Payload too large" }), {
+      status: 413,
+      headers: { "Content-Type": "application/json" }
+    });
+  }
+
   let body: Record<string, unknown>;
   try {
     body = await req.json();
@@ -54,10 +62,12 @@ serve(async (req) => {
   const phone = clip(body.phone, 40);
   const service = clip(body.service, 40);
   const requirements = clip(body.requirements, 5000);
+  const emailValid = email === "" || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
 
   if (
     !/^REM-[0-9]{8}-[A-F0-9]{6}$/.test(referenceId) ||
     fullName.length < 2 ||
+    !emailValid ||
     phone.length < 6 ||
     !VALID_SERVICES.has(service) ||
     requirements.length < 5
@@ -93,19 +103,29 @@ serve(async (req) => {
     <p><strong>Requirements:</strong><br/>${escapeHtml(requirements).replaceAll("\n", "<br/>")}</p>
   `;
 
-  const emailRes = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${resendApiKey}`,
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify({
-      from: fromEmail,
-      to: [companyEmail],
-      subject: `REMEDOVA Request ${referenceId} — ${service}`,
-      html
-    })
-  });
+  const safeSubject = `REMEDOVA Request ${referenceId} — ${service}`.replace(/[\r\n]+/g, " ");
+  let emailRes: Response;
+  try {
+    emailRes = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${resendApiKey}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        from: fromEmail,
+        to: [companyEmail],
+        subject: safeSubject,
+        html
+      }),
+      signal: AbortSignal.timeout(8000)
+    });
+  } catch {
+    return new Response(JSON.stringify({ ok: false, error: "Notification provider unavailable" }), {
+      status: 502,
+      headers: { "Content-Type": "application/json" }
+    });
+  }
 
   if (!emailRes.ok) {
     return new Response(JSON.stringify({ ok: false, error: "Notification provider rejected request" }), {

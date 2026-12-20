@@ -1,0 +1,57 @@
+name: Security & Rules CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install --no-audit --no-fund
+          fi
+
+      - name: JavaScript syntax lint
+        run: npm run lint
+
+      - name: Firestore security rules lint
+        run: npx eslint firestore.rules
+
+      - name: Firestore access invariant tests
+        run: node --experimental-strip-types firestore.rules.test.ts
+
+      - name: Dependency vulnerability audit
+        run: |
+          if [ -f package-lock.json ]; then
+            npm audit --audit-level=moderate
+          else
+            npm audit --package-lock-only=false --audit-level=moderate || echo "Use bun audit when bun.lock is present."
+          fi
+
+      - name: Start server and run non-destructive security regression checks
+        env:
+          PORT: "3000"
+        run: |
+          node server.js &
+          SERVER_PID=$!
+          trap "kill $SERVER_PID 2>/dev/null || true" EXIT
+          for i in $(seq 1 20); do
+            if curl -sf http://127.0.0.1:3000/api/chat/health >/dev/null; then
+              break
+            fi
+            sleep 0.5
+          done
+          npm run test:security

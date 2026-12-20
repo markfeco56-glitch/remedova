@@ -14,6 +14,17 @@ import {
   retrieveKnowledge,
   formatKnowledgeContext
 } from "./services/knowledge-retriever.js";
+import {
+  SUPPORTED_LANGS,
+  resolveOrigin,
+  buildRobotsTxt,
+  buildSitemapXml,
+  injectHomeSeo,
+  injectRequestSeo,
+  renderServicePage,
+  renderGuidesPage,
+  render404Page
+} from "./services/seo-pages.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -32,6 +43,9 @@ function loadFirebaseWebConfig() {
 const FIREBASE_CONFIG = loadFirebaseWebConfig();
 
 const app = express();
+app.disable("x-powered-by");
+app.set("trust proxy", 1);
+
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = "0.0.0.0";
 
@@ -57,24 +71,17 @@ const ORGANIZATION_TYPES = new Set([
 
 const CONTACT_METHODS = new Set(["Email", "Phone", "WhatsApp"]);
 
-const ALLOWED_EXTENSIONS = new Set([
-  ".pdf",
-  ".doc",
-  ".docx",
-  ".txt",
-  ".png",
-  ".jpg",
-  ".jpeg"
-]);
-
-const ALLOWED_MIME_TYPES = new Set([
-  "application/pdf",
-  "application/msword",
-  "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-  "text/plain",
-  "image/png",
-  "image/jpeg"
-]);
+const ALLOWED_EXT_TO_MIME = {
+  ".pdf": new Set(["application/pdf"]),
+  ".doc": new Set(["application/msword"]),
+  ".docx": new Set([
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+  ]),
+  ".txt": new Set(["text/plain"]),
+  ".png": new Set(["image/png"]),
+  ".jpg": new Set(["image/jpeg"]),
+  ".jpeg": new Set(["image/jpeg"])
+};
 
 const MAX_ATTACHMENT_BYTES = 10 * 1024 * 1024;
 const recentRequests = [];
@@ -88,9 +95,10 @@ const upload = multer({
   fileFilter: (_req, file, cb) => {
     const ext = path.extname(file.originalname || "").toLowerCase();
     const mime = (file.mimetype || "").toLowerCase();
-    if (!ALLOWED_EXTENSIONS.has(ext) || !ALLOWED_MIME_TYPES.has(mime)) {
+    const allowedMimes = ALLOWED_EXT_TO_MIME[ext];
+    if (!allowedMimes || !allowedMimes.has(mime)) {
       const err = new Error(
-        "Unsupported file type. Allowed formats: PDF, DOC, DOCX, TXT, PNG, JPG."
+        "Unsupported or mismatched file type. Allowed formats: PDF, DOC, DOCX, TXT, PNG, JPG."
       );
       err.statusCode = 400;
       return cb(err);
@@ -99,11 +107,51 @@ const upload = multer({
   }
 });
 
+// Baseline defensive security headers (keeps iframe preview & Google Sign-In popup compatible)
+app.use((req, res, next) => {
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+  res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+  res.setHeader("Cross-Origin-Opener-Policy", "same-origin-allow-popups");
+  res.setHeader(
+    "Content-Security-Policy",
+    [
+      "default-src 'self'",
+      "base-uri 'self'",
+      "object-src 'none'",
+      "script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com https://www.googletagmanager.com",
+      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+      "font-src 'self' data: https://fonts.gstatic.com",
+      "img-src 'self' data: blob: https://*.googleusercontent.com https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com",
+      "media-src 'self' blob:",
+      "connect-src 'self' https://www.gstatic.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://firebaseinstallations.googleapis.com https://*.firebaseio.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com",
+      "frame-src 'self' https://*.firebaseapp.com https://accounts.google.com"
+    ].join("; ")
+  );
+  if (req.path.startsWith("/api/")) {
+    res.setHeader("Cache-Control", "no-store");
+  }
+  if (
+    req.path.startsWith("/api/") ||
+    req.path === "/account" ||
+    req.path === "/account.html" ||
+    req.path === "/admin" ||
+    req.path === "/admin.html" ||
+    req.path === "/firebase-applet-config.json"
+  ) {
+    res.setHeader("X-Robots-Tag", "noindex, nofollow, noarchive");
+  }
+  next();
+});
+
 app.use(express.json({ limit: "1mb" }));
-app.use("/assets/aistudio", express.static(path.join(__dirname, "public", "assets", "aistudio")));
-app.use("/assets", express.static(path.join(__dirname, "assets")));
-app.use("/css", express.static(path.join(__dirname, "css")));
-app.use("/js", express.static(path.join(__dirname, "js")));
+app.use(
+  "/assets/aistudio",
+  express.static(path.join(__dirname, "public", "assets", "aistudio"), { maxAge: "7d" })
+);
+app.use("/assets", express.static(path.join(__dirname, "assets"), { maxAge: "7d" }));
+app.use("/css", express.static(path.join(__dirname, "css"), { maxAge: "1h" }));
+app.use("/js", express.static(path.join(__dirname, "js"), { maxAge: "1h" }));
 
 function escapeHtml(value) {
   return String(value || "")
@@ -118,8 +166,19 @@ function stripCrLf(value) {
   return String(value || "").replace(/[\r\n]+/g, " ").trim();
 }
 
+function stripControlChars(value) {
+  return String(value || "").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "");
+}
+
+function redactSecrets(value) {
+  return String(value || "")
+    .replace(/AIza[0-9A-Za-z_-]{20,}/g, "[REDACTED]")
+    .replace(/AQ\.[0-9A-Za-z_-]{20,}/g, "[REDACTED]")
+    .replace(/Bearer\s+[A-Za-z0-9._-]+/gi, "Bearer [REDACTED]");
+}
+
 function cleanText(value, maxLen = 300) {
-  return String(value || "").trim().slice(0, maxLen);
+  return stripControlChars(value).trim().slice(0, maxLen);
 }
 
 function sanitizeFilename(name) {
@@ -228,7 +287,68 @@ function handleUpload(req, res, next) {
   return next();
 }
 
-app.post("/api/service-requests", handleUpload, async (req, res) => {
+function createBoundedRateLimiter({ windowMs, maxHits, maxBuckets = 2000 }) {
+  const buckets = new Map();
+  return function check(ip) {
+    const now = Date.now();
+    const list = (buckets.get(ip) || []).filter((ts) => now - ts < windowMs);
+    if (list.length >= maxHits) {
+      const retryAfterSeconds = Math.max(1, Math.ceil((windowMs - (now - list[0])) / 1000));
+      return { allowed: false, retryAfterSeconds };
+    }
+    list.push(now);
+    buckets.set(ip, list);
+
+    if (buckets.size > maxBuckets) {
+      for (const [k, v] of buckets.entries()) {
+        const fresh = v.filter((ts) => now - ts < windowMs);
+        if (fresh.length === 0) buckets.delete(k);
+        else buckets.set(k, fresh);
+      }
+    }
+    return { allowed: true, retryAfterSeconds: 0 };
+  };
+}
+
+const checkServiceRequestRateLimit = createBoundedRateLimiter({
+  windowMs: 10 * 60 * 1000,
+  maxHits: 10
+});
+
+const checkUploadRateLimit = createBoundedRateLimiter({
+  windowMs: 10 * 60 * 1000,
+  maxHits: 20
+});
+
+function getClientIp(req) {
+  return String(req.ip || req.socket?.remoteAddress || "unknown").slice(0, 64);
+}
+
+function enforceServiceRequestLimit(req, res, next) {
+  const limit = checkServiceRequestRateLimit(getClientIp(req));
+  if (!limit.allowed) {
+    res.setHeader("Retry-After", String(limit.retryAfterSeconds));
+    return res.status(429).json({
+      ok: false,
+      error: "Too many service request submissions. Please wait a few minutes and try again."
+    });
+  }
+  return next();
+}
+
+function enforceUploadLimit(req, res, next) {
+  const limit = checkUploadRateLimit(getClientIp(req));
+  if (!limit.allowed) {
+    res.setHeader("Retry-After", String(limit.retryAfterSeconds));
+    return res.status(429).json({
+      ok: false,
+      error: "Upload limit reached. Please wait a few minutes before uploading again."
+    });
+  }
+  return next();
+}
+
+app.post("/api/service-requests", enforceServiceRequestLimit, handleUpload, async (req, res) => {
   try {
     const body = req.body || {};
     const source = cleanText(body.source, 40) || "request-page";
@@ -408,14 +528,6 @@ app.post("/api/service-requests", handleUpload, async (req, res) => {
 const SUPPORTED_CHAT_LANGS = new Set(["ar", "en", "de", "fr", "es", "ru", "pl", "it", "cs"]);
 const chatRateBuckets = new Map();
 
-function getClientIp(req) {
-  const fwd = req.headers["x-forwarded-for"];
-  if (typeof fwd === "string" && fwd.trim()) {
-    return fwd.split(",")[0].trim().slice(0, 64);
-  }
-  return String(req.ip || req.socket?.remoteAddress || "unknown").slice(0, 64);
-}
-
 function checkChatRateLimit(ip) {
   const now = Date.now();
   const { windowMs, maxPerWindow, hourlyWindowMs, maxPerHour } = AI_CONFIG.rateLimit;
@@ -526,6 +638,7 @@ app.post("/api/chat", async (req, res) => {
   }
 
   const sanitizedMessages = [];
+  let totalChars = 0;
   for (const item of rawMessages.slice(-AI_CONFIG.maxHistoryTurns)) {
     if (!item || typeof item !== "object") continue;
     const role = item.role === "model" ? "model" : item.role === "user" ? "user" : null;
@@ -533,6 +646,16 @@ app.post("/api/chat", async (req, res) => {
     const limit = role === "user" ? AI_CONFIG.maxUserMessageLength : 3500;
     const text = cleanText(item.text, limit);
     if (!text) continue;
+    if (totalChars + text.length > AI_CONFIG.maxTotalHistoryChars) {
+      if (role === "user" && sanitizedMessages.length === 0) {
+        sanitizedMessages.push({
+          role,
+          parts: [{ text: text.slice(0, AI_CONFIG.maxUserMessageLength) }]
+        });
+      }
+      continue;
+    }
+    totalChars += text.length;
     sanitizedMessages.push({
       role,
       parts: [{ text }]
@@ -615,7 +738,7 @@ ${retrievedContext}`;
     });
   } catch (err) {
     const status = Number(err?.status || err?.code || 0);
-    const errMsg = String(err?.message || "");
+    const errMsg = redactSecrets(err?.message || "");
     console.error("[REMEDOVA AI Chat Error]", status || "ERR", errMsg.slice(0, 200));
 
     if (status === 400 && errMsg.toLowerCase().includes("api_key")) {
@@ -661,20 +784,6 @@ ${retrievedContext}`;
    caller-scoped Firestore v1 REST authorization (executes firestore.rules).
    ========================================================================== */
 const VALID_FILE_ID_RE = /^[a-zA-Z0-9_-]{8,128}$/;
-const uploadRateBuckets = new Map();
-
-function checkUploadRateLimit(ip) {
-  const now = Date.now();
-  const windowMs = 10 * 60 * 1000;
-  const maxUploads = 20;
-  const list = (uploadRateBuckets.get(ip) || []).filter((ts) => now - ts < windowMs);
-  if (list.length >= maxUploads) {
-    return false;
-  }
-  list.push(now);
-  uploadRateBuckets.set(ip, list);
-  return true;
-}
 
 function hasValidMagicBytes(buffer, ext) {
   if (!buffer || buffer.length < 4) return false;
@@ -688,7 +797,12 @@ function hasValidMagicBytes(buffer, ext) {
     return buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff;
   }
   if (ext === ".docx") {
-    return buffer[0] === 0x50 && buffer[1] === 0x4b;
+    return (
+      buffer[0] === 0x50 &&
+      buffer[1] === 0x4b &&
+      (buffer[2] === 0x03 || buffer[2] === 0x05 || buffer[2] === 0x07) &&
+      (buffer[3] === 0x04 || buffer[3] === 0x06 || buffer[3] === 0x08)
+    );
   }
   if (ext === ".doc") {
     return buffer[0] === 0xd0 && buffer[1] === 0xcf && buffer[2] === 0x11 && buffer[3] === 0xe0;
@@ -727,7 +841,8 @@ async function authorizeFileAccessViaFirestore(fileId, bearerToken) {
   )}/documents/files/${encodeURIComponent(fileId)}`;
   try {
     const resp = await fetch(url, {
-      headers: { Authorization: `Bearer ${bearerToken}` }
+      headers: { Authorization: `Bearer ${bearerToken}` },
+      signal: AbortSignal.timeout(5000)
     });
     if (resp.status === 404) {
       return { allowed: false, status: 404, error: "File record not found." };
@@ -757,7 +872,8 @@ async function verifyIsAdminViaFirestore(bearerToken) {
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ idToken: bearerToken })
+        body: JSON.stringify({ idToken: bearerToken }),
+        signal: AbortSignal.timeout(5000)
       }
     );
     if (!lookupRes.ok) return false;
@@ -772,7 +888,8 @@ async function verifyIsAdminViaFirestore(bearerToken) {
       FIREBASE_CONFIG.firestoreDatabaseId
     )}/documents/admins/${encodeURIComponent(user.localId)}`;
     const adminRes = await fetch(adminUrl, {
-      headers: { Authorization: `Bearer ${bearerToken}` }
+      headers: { Authorization: `Bearer ${bearerToken}` },
+      signal: AbortSignal.timeout(5000)
     });
     return adminRes.ok;
   } catch (_err) {
@@ -780,14 +897,7 @@ async function verifyIsAdminViaFirestore(bearerToken) {
   }
 }
 
-app.post("/api/uploads", handleUpload, (req, res) => {
-  const ip = getClientIp(req);
-  if (!checkUploadRateLimit(ip)) {
-    return res.status(429).json({
-      ok: false,
-      error: "Upload limit reached. Please wait a few minutes before uploading again."
-    });
-  }
+app.post("/api/uploads", enforceUploadLimit, handleUpload, (req, res) => {
 
   const file = req.file;
   if (!file) {
@@ -873,12 +983,95 @@ app.use("/api", (_req, res) => {
   res.status(404).json({ ok: false, error: "API endpoint not found." });
 });
 
-app.get(["/", "/index.html"], (_req, res) => {
-  res.sendFile(path.join(__dirname, "index.html"));
+const INDEX_HTML_TEMPLATE = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");
+const REQUEST_HTML_TEMPLATE = fs.readFileSync(path.join(__dirname, "request.html"), "utf8");
+
+function getQueryString(req) {
+  const idx = req.originalUrl.indexOf("?");
+  return idx >= 0 ? req.originalUrl.slice(idx) : "";
+}
+
+function getSafeLangParam(req, fallback) {
+  const raw = String(req.query.lang || "").trim().toLowerCase();
+  return SUPPORTED_LANGS.includes(raw) ? raw : fallback;
+}
+
+app.get("/robots.txt", (req, res) => {
+  res.setHeader("Cache-Control", "public, max-age=3600");
+  res.type("text/plain; charset=utf-8").send(buildRobotsTxt(resolveOrigin(req)));
 });
 
-app.get(["/request", "/request.html"], (_req, res) => {
-  res.sendFile(path.join(__dirname, "request.html"));
+app.get("/sitemap.xml", (req, res) => {
+  res.setHeader("Cache-Control", "public, max-age=3600");
+  res.type("application/xml; charset=utf-8").send(buildSitemapXml(resolveOrigin(req)));
+});
+
+// Exact trailing-slash normalization (avoids Express non-strict redirect loops)
+app.use((req, res, next) => {
+  if (req.method === "GET" && req.path.length > 1 && req.path.endsWith("/")) {
+    const clean = req.path.replace(/\/+$/, "") || "/";
+    if (
+      clean === "/en" ||
+      clean === "/ar" ||
+      clean === "/ar/request" ||
+      clean === "/en/request" ||
+      clean === "/guides" ||
+      clean === "/ar/guides" ||
+      clean.startsWith("/services/") ||
+      clean.startsWith("/ar/services/")
+    ) {
+      return res.redirect(301, `${clean}${getQueryString(req)}`);
+    }
+  }
+  return next();
+});
+
+// Clean 301 canonical redirects
+app.get("/index.html", (req, res) => res.redirect(301, `/${getQueryString(req)}`));
+app.get("/ar", (req, res) => res.redirect(301, `/${getQueryString(req)}`));
+app.get("/request", (req, res) => res.redirect(301, `/request.html${getQueryString(req)}`));
+app.get("/en/request", (req, res) => res.redirect(301, `/request.html${getQueryString(req)}`));
+
+app.get("/", (req, res) => {
+  const lang = getSafeLangParam(req, "ar");
+  const html = injectHomeSeo(INDEX_HTML_TEMPLATE, resolveOrigin(req), lang);
+  res.type("text/html; charset=utf-8").send(html);
+});
+
+app.get("/en", (req, res) => {
+  const html = injectHomeSeo(INDEX_HTML_TEMPLATE, resolveOrigin(req), "en");
+  res.type("text/html; charset=utf-8").send(html);
+});
+
+app.get("/request.html", (req, res) => {
+  const lang = getSafeLangParam(req, "en");
+  const html = injectRequestSeo(REQUEST_HTML_TEMPLATE, resolveOrigin(req), lang);
+  res.type("text/html; charset=utf-8").send(html);
+});
+
+app.get("/ar/request", (req, res) => {
+  const html = injectRequestSeo(REQUEST_HTML_TEMPLATE, resolveOrigin(req), "ar");
+  res.type("text/html; charset=utf-8").send(html);
+});
+
+app.get("/guides", (req, res) => {
+  res.type("text/html; charset=utf-8").send(renderGuidesPage({ lang: "en", origin: resolveOrigin(req) }));
+});
+
+app.get("/ar/guides", (req, res) => {
+  res.type("text/html; charset=utf-8").send(renderGuidesPage({ lang: "ar", origin: resolveOrigin(req) }));
+});
+
+app.get("/services/:slug", (req, res, next) => {
+  const html = renderServicePage({ slug: req.params.slug, lang: "en", origin: resolveOrigin(req) });
+  if (!html) return next();
+  return res.type("text/html; charset=utf-8").send(html);
+});
+
+app.get("/ar/services/:slug", (req, res, next) => {
+  const html = renderServicePage({ slug: req.params.slug, lang: "ar", origin: resolveOrigin(req) });
+  if (!html) return next();
+  return res.type("text/html; charset=utf-8").send(html);
 });
 
 app.get(["/account", "/account.html"], (_req, res) => {
@@ -889,8 +1082,9 @@ app.get(["/admin", "/admin.html"], (_req, res) => {
   res.sendFile(path.join(__dirname, "admin.html"));
 });
 
-app.use((_req, res) => {
-  res.sendFile(path.join(__dirname, "index.html"));
+app.use((req, res) => {
+  res.setHeader("X-Robots-Tag", "noindex, nofollow");
+  res.status(404).type("text/html; charset=utf-8").send(render404Page(resolveOrigin(req)));
 });
 
 app.listen(PORT, HOST, () => {

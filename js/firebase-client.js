@@ -263,22 +263,37 @@ export async function checkIsAdmin(user) {
 /* ==========================================================================
    User Profile Management (/users/{uid})
    ========================================================================== */
+const pendingProfileEnsures = new Map();
+
 export async function ensureUserProfile(user, extra = {}) {
   if (!user || !user.emailVerified) return null;
-  const { db } = await initFirebase();
-  const userPath = `users/${user.uid}`;
-  const ref = doc(db, "users", user.uid);
-  try {
-    const snap = await getDoc(ref);
-    if (snap.exists()) {
+  const uid = user.uid;
+  if (pendingProfileEnsures.has(uid)) {
+    return pendingProfileEnsures.get(uid);
+  }
+
+  const task = (async () => {
+    const { db } = await initFirebase();
+    const userPath = `users/${uid}`;
+    const ref = doc(db, "users", uid);
+
+    let snap;
+    try {
+      snap = await getDoc(ref);
+    } catch (error) {
+      handleFirestoreError(error, OperationType.GET, userPath);
+    }
+
+    if (snap && snap.exists()) {
       return { id: snap.id, ...snap.data() };
     }
+
     const lang = getSafeLang(
       extra.preferredLang || document.documentElement.getAttribute("lang") || "en"
     );
     const payload = {
-      uid: user.uid,
-      displayName: clip(extra.displayName || user.displayName || user.email.split("@")[0], 120) || "REMEDOVA User",
+      uid,
+      displayName: clip(extra.displayName || user.displayName || (user.email || "user").split("@")[0], 120) || "REMEDOVA User",
       email: clip(user.email, 160),
       organization: clip(extra.organization, 160),
       jobTitle: clip(extra.jobTitle, 120),
@@ -290,10 +305,32 @@ export async function ensureUserProfile(user, extra = {}) {
       createdAt: serverTimestamp(),
       updatedAt: serverTimestamp()
     };
-    await setDoc(ref, payload);
-    return { id: user.uid, ...payload };
-  } catch (error) {
-    handleFirestoreError(error, OperationType.WRITE, userPath);
+
+    try {
+      await setDoc(ref, payload);
+      return { id: uid, ...payload };
+    } catch (error) {
+      // Another tab or concurrent sign-in listener may have created the doc moments ago,
+      // turning our setDoc into an update that violates createdAt == existing.createdAt.
+      try {
+        const retrySnap = await getDoc(ref);
+        if (retrySnap.exists()) {
+          return { id: retrySnap.id, ...retrySnap.data() };
+        }
+      } catch (_retryErr) {
+        // Fall through to structured error reporting below
+      }
+      handleFirestoreError(error, OperationType.CREATE, userPath);
+    }
+  })();
+
+  pendingProfileEnsures.set(uid, task);
+  try {
+    return await task;
+  } finally {
+    if (pendingProfileEnsures.get(uid) === task) {
+      pendingProfileEnsures.delete(uid);
+    }
   }
 }
 

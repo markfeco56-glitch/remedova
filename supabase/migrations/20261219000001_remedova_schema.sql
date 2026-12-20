@@ -14,6 +14,7 @@ create extension if not exists "pgcrypto";
 create or replace function public.set_updated_at()
 returns trigger
 language plpgsql
+set search_path = public
 as $$
 begin
   new.updated_at = timezone('utc', now());
@@ -44,6 +45,29 @@ drop trigger if exists trg_profiles_updated_at on public.profiles;
 create trigger trg_profiles_updated_at
   before update on public.profiles
   for each row execute function public.set_updated_at();
+
+create or replace function public.prevent_immutable_profile_changes()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if not public.is_admin() then
+    if new.id is distinct from old.id
+       or new.email is distinct from old.email
+       or new.created_at is distinct from old.created_at then
+      raise exception 'Immutable profile fields (id, email, created_at) cannot be modified';
+    end if;
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists trg_profiles_immutable on public.profiles;
+create trigger trg_profiles_immutable
+  before update on public.profiles
+  for each row execute function public.prevent_immutable_profile_changes();
 
 create table if not exists public.user_roles (
   user_id uuid primary key references auth.users (id) on delete cascade,
@@ -110,7 +134,8 @@ create table if not exists public.service_requests (
   full_name text not null check (char_length(full_name) between 2 and 120),
   organization text not null default '' check (char_length(organization) <= 160),
   job_title text not null default '' check (char_length(job_title) <= 120),
-  email text not null default '' check (char_length(email) <= 160),
+  email text not null default ''
+    check (char_length(email) <= 160 and (email = '' or email ~ '^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$')),
   phone text not null check (char_length(phone) between 6 and 40),
   country text not null default '' check (char_length(country) <= 80),
   city text not null default '' check (char_length(city) <= 80),
@@ -328,6 +353,14 @@ create policy "activity_logs_insert_admin"
   on public.activity_logs for insert
   with check (public.is_admin() and actor_uid = auth.uid());
 
+create policy "activity_logs_deny_update"
+  on public.activity_logs for update
+  using (false);
+
+create policy "activity_logs_deny_delete"
+  on public.activity_logs for delete
+  using (false);
+
 -- ---------------------------------------------------------------------------
 -- 8. Private Storage Bucket: remedova-attachments (10 MB, strict MIME list)
 -- ---------------------------------------------------------------------------
@@ -353,7 +386,10 @@ on conflict (id) do update
 
 create policy "remedova_attachments_upload"
   on storage.objects for insert
-  with check (bucket_id = 'remedova-attachments');
+  with check (
+    bucket_id = 'remedova-attachments'
+    and name ~ '^rmfile_[a-z0-9]{16,48}/[a-zA-Z0-9._-]{1,120}$'
+  );
 
 create policy "remedova_attachments_read_owner_or_admin"
   on storage.objects for select

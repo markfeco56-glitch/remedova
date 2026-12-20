@@ -13,7 +13,6 @@ import {
   logOutUser,
   checkIsAdmin,
   ensureUserProfile,
-  getUserProfile,
   updateUserProfile,
   subscribeMyServiceRequests,
   downloadProtectedFile,
@@ -297,10 +296,7 @@ async function handleSignedIn(user) {
     return;
   }
 
-  let profile = await getUserProfile(user.uid).catch(() => null);
-  if (!profile) {
-    profile = await ensureUserProfile(user);
-  }
+  const profile = await ensureUserProfile(user);
 
   el("userDisplayNameHeading").textContent = (profile && profile.displayName) || user.displayName || user.email;
   el("profName").value = (profile && profile.displayName) || "";

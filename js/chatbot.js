@@ -396,9 +396,9 @@
     return (
       /^request\.html(?:\?service=[a-z-]+)?$/i.test(url) ||
       /^index\.html(?:#[a-z-]+)?$/i.test(url) ||
-      /^mailto:info@pro-medservices\.example$/i.test(url) ||
-      /^tel:\+201000000000$/.test(url) ||
-      /^https:\/\/wa\.me\/201000000000$/.test(url)
+      /^mailto:recovery\.clinics2@gmail\.com$/i.test(url) ||
+      /^tel:\+201207878554$/.test(url) ||
+      /^https:\/\/wa\.me\/201207878554$/.test(url)
     );
   }
 
@@ -409,7 +409,7 @@
 
     function appendInlineNodes(parent, text) {
       const tokenRegex =
-        /(\[[^\]\n]+\]\([^)\s]+\)|\*\*[^*]+\*\*|request\.html(?:\?service=[a-z-]+)?|info@pro-medservices\.example|\+20\s?100\s?000\s?0000)/gi;
+        /(\[[^\]\n]+\]\([^)\s]+\)|\*\*[^*]+\*\*|request\.html(?:\?service=[a-z-]+)?|recovery\.clinics2@gmail\.com|\+20\s?120\s?787\s?8554)/gi;
       let lastIndex = 0;
       let match;
 
@@ -443,15 +443,15 @@
           link.className = "remedova-chat__inline-link";
           link.textContent = token;
           parent.appendChild(link);
-        } else if (token.toLowerCase() === "info@pro-medservices.example") {
+        } else if (token.toLowerCase() === "recovery.clinics2@gmail.com") {
           const mail = document.createElement("a");
-          mail.href = "mailto:info@pro-medservices.example";
+          mail.href = "mailto:recovery.clinics2@gmail.com";
           mail.className = "remedova-chat__inline-link";
           mail.textContent = token;
           parent.appendChild(mail);
-        } else if (token.replace(/\s+/g, "") === "+201000000000") {
+        } else if (token.replace(/\s+/g, "") === "+201207878554") {
           const tel = document.createElement("a");
-          tel.href = "tel:+201000000000";
+          tel.href = "tel:+201207878554";
           tel.className = "remedova-chat__inline-link";
           tel.textContent = token;
           parent.appendChild(tel);

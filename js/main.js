@@ -58,6 +58,9 @@
           return normalized;
         }
       }
+      if (window.location.pathname === "/en" || window.location.pathname === "/en/") {
+        return "en";
+      }
       const saved = localStorage.getItem(STORAGE_LANG_KEY);
       return isSupportedLang(saved) ? saved : "ar";
     } catch (_err) {

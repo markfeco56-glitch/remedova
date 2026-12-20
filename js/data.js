@@ -7,7 +7,7 @@ window.DEFAULT_EDUCATION_VIDEOS = [
   {
     id: "intro-company",
     src: "assets/videos/company-introduction.mp4",
-    poster: "assets/images/hero_medical_branded_1796154729234.jpg",
+    poster: "assets/images/hero-poster.webp",
     category: {
       ar: "التعريف بالشركة",
       en: "Company Introduction",
@@ -85,7 +85,7 @@ window.DEFAULT_EDUCATION_VIDEOS = [
   {
     id: "intro-occupational",
     src: "assets/videos/occupational-health-intro.mp4",
-    poster: "assets/images/industrial-medical.jpg",
+    poster: "assets/images/industrial-medical.webp",
     category: {
       ar: "الطب المهني",
       en: "Occupational Healthcare",
@@ -124,7 +124,7 @@ window.DEFAULT_EDUCATION_VIDEOS = [
   {
     id: "intro-events",
     src: "assets/videos/medical-events-intro.mp4",
-    poster: "assets/images/sports-events.jpg",
+    poster: "assets/images/sports-events.webp",
     category: {
       ar: "التغطية الطبية للفعاليات",
       en: "Medical Event Coverage",
@@ -163,7 +163,7 @@ window.DEFAULT_EDUCATION_VIDEOS = [
   {
     id: "intro-tourism",
     src: "assets/videos/hotel-tourism-care-intro.mp4",
-    poster: "assets/images/tourism-medical.jpg",
+    poster: "assets/images/tourism-medical.webp",
     category: {
       ar: "الرعاية الطبية للفنادق والسياحة",
       en: "Hotel & Tourism Healthcare",
