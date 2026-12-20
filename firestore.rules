@@ -1,0 +1,361 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net — default deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    /* ======================================================================
+       Phase 3: Global Hardened Helpers & RBAC Primitives
+       ====================================================================== */
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isVerifiedUser() && request.auth.uid == userId;
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerifiedUser() &&
+        request.auth.token.email == 'markfeco56@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() || (
+        isVerifiedUser() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isOptionalString(data, field, maxLen) {
+      return !(field in data) || (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    function isOptionalNumber(data, field, minVal, maxVal) {
+      return !(field in data) || (data[field] is number && data[field] >= minVal && data[field] <= maxVal);
+    }
+
+    function isValidEmailFormat(val) {
+      return val is string && val.size() >= 5 && val.size() <= 160 && val.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$');
+    }
+
+    /* ======================================================================
+       Phase 2: Entity Validation Blueprints (Anti-Update-Gap)
+       ====================================================================== */
+    function isValidAdminRole(data) {
+      return data.keys().hasAll(['uid', 'email', 'grantedBy', 'createdAt']) &&
+        data.keys().hasOnly(['uid', 'email', 'grantedBy', 'createdAt']) &&
+        isValidId(data.uid) &&
+        isValidEmailFormat(data.email) &&
+        isValidId(data.grantedBy) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidUserProfile(data, expectedUid) {
+      return data.keys().hasAll(['uid', 'displayName', 'email', 'preferredLang', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly([
+          'uid', 'displayName', 'email', 'organization', 'jobTitle',
+          'phone', 'country', 'city', 'photoURL', 'preferredLang',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.uid == expectedUid &&
+        isValidId(data.uid) &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120 &&
+        isValidEmailFormat(data.email) &&
+        isOptionalString(data, 'organization', 160) &&
+        isOptionalString(data, 'jobTitle', 120) &&
+        isOptionalString(data, 'phone', 40) &&
+        isOptionalString(data, 'country', 80) &&
+        isOptionalString(data, 'city', 80) &&
+        isOptionalString(data, 'photoURL', 500) &&
+        data.preferredLang in ['ar', 'en', 'de', 'fr', 'es', 'ru', 'pl', 'it', 'cs'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidServiceRequest(data) {
+      return data.keys().hasAll([
+          'referenceId', 'source', 'ownerId', 'fullName', 'phone',
+          'service', 'requirements', 'preferredContact', 'status',
+          'adminNotes', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'referenceId', 'source', 'ownerId', 'fullName', 'organization',
+          'jobTitle', 'email', 'phone', 'country', 'city', 'service',
+          'organizationType', 'projectName', 'startDate', 'duration',
+          'headcount', 'requirements', 'preferredContact',
+          'attachmentFileId', 'attachmentName', 'attachmentBytes',
+          'status', 'adminNotes', 'createdAt', 'updatedAt'
+        ]) &&
+        data.referenceId is string && data.referenceId.size() <= 32 &&
+        data.referenceId.matches('^REM-[0-9]{8}-[A-F0-9]{6}$') &&
+        data.source in ['request-page', 'quick-contact', 'consult-modal'] &&
+        data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128 &&
+        (data.ownerId == 'anonymous' || isValidId(data.ownerId)) &&
+        data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 120 &&
+        isOptionalString(data, 'organization', 160) &&
+        isOptionalString(data, 'jobTitle', 120) &&
+        isOptionalString(data, 'email', 160) &&
+        data.phone is string && data.phone.size() >= 6 && data.phone.size() <= 40 &&
+        isOptionalString(data, 'country', 80) &&
+        isOptionalString(data, 'city', 80) &&
+        data['service'] in ['sports-events', 'hotel-tourism', 'clinic-management', 'construction', 'oil-gas', 'consultation'] &&
+        isOptionalString(data, 'organizationType', 80) &&
+        isOptionalString(data, 'projectName', 160) &&
+        isOptionalString(data, 'startDate', 40) &&
+        isOptionalString(data, 'duration', 80) &&
+        isOptionalString(data, 'headcount', 40) &&
+        data.requirements is string && data.requirements.size() >= 5 && data.requirements.size() <= 5000 &&
+        data.preferredContact in ['Email', 'Phone', 'WhatsApp'] &&
+        isOptionalString(data, 'attachmentFileId', 128) &&
+        isOptionalString(data, 'attachmentName', 160) &&
+        isOptionalNumber(data, 'attachmentBytes', 0, 10485760) &&
+        data.status in ['new', 'in_review', 'contacted', 'approved', 'completed', 'archived'] &&
+        data.adminNotes is string && data.adminNotes.size() <= 2000 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidFileRecord(data) {
+      return data.keys().hasAll(['fileId', 'ownerId', 'originalName', 'mimeType', 'sizeBytes', 'createdAt']) &&
+        data.keys().hasOnly(['fileId', 'ownerId', 'requestRef', 'originalName', 'mimeType', 'sizeBytes', 'createdAt']) &&
+        isValidId(data.fileId) &&
+        data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128 &&
+        (data.ownerId == 'anonymous' || isValidId(data.ownerId)) &&
+        isOptionalString(data, 'requestRef', 40) &&
+        data.originalName is string && data.originalName.size() >= 1 && data.originalName.size() <= 160 &&
+        data.mimeType in [
+          'application/pdf',
+          'application/msword',
+          'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+          'text/plain',
+          'image/png',
+          'image/jpeg'
+        ] &&
+        data.sizeBytes is number && data.sizeBytes >= 1 && data.sizeBytes <= 10485760 &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidContentItem(data) {
+      return data.keys().hasAll([
+          'slug', 'kind', 'categoryEn', 'categoryAr',
+          'titleEn', 'titleAr', 'status', 'authorId',
+          'sortOrder', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'slug', 'kind', 'categoryEn', 'categoryAr',
+          'titleEn', 'titleAr', 'excerptEn', 'excerptAr',
+          'bodyEn', 'bodyAr', 'readTime', 'status',
+          'authorId', 'sortOrder', 'createdAt', 'updatedAt'
+        ]) &&
+        data.slug is string && data.slug.size() >= 2 && data.slug.size() <= 100 &&
+        data.slug.matches('^[a-z0-9\\-]+$') &&
+        data.kind in ['article', 'tip', 'awareness', 'announcement'] &&
+        data.categoryEn is string && data.categoryEn.size() >= 1 && data.categoryEn.size() <= 80 &&
+        data.categoryAr is string && data.categoryAr.size() >= 1 && data.categoryAr.size() <= 80 &&
+        data.titleEn is string && data.titleEn.size() >= 2 && data.titleEn.size() <= 200 &&
+        data.titleAr is string && data.titleAr.size() >= 2 && data.titleAr.size() <= 200 &&
+        isOptionalString(data, 'excerptEn', 600) &&
+        isOptionalString(data, 'excerptAr', 600) &&
+        isOptionalString(data, 'bodyEn', 8000) &&
+        isOptionalString(data, 'bodyAr', 8000) &&
+        isOptionalString(data, 'readTime', 40) &&
+        data.status in ['draft', 'published'] &&
+        isValidId(data.authorId) &&
+        data.sortOrder is number && data.sortOrder >= 0 && data.sortOrder <= 10000 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidActivityLog(data) {
+      return data.keys().hasAll([
+          'actorUid', 'actorEmail', 'action', 'entityType',
+          'entityId', 'summary', 'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'actorUid', 'actorEmail', 'action', 'entityType',
+          'entityId', 'summary', 'createdAt'
+        ]) &&
+        isValidId(data.actorUid) &&
+        isValidEmailFormat(data.actorEmail) &&
+        data.action in [
+          'request_status_updated',
+          'request_deleted',
+          'content_created',
+          'content_updated',
+          'content_deleted',
+          'admin_granted',
+          'admin_revoked',
+          'file_deleted',
+          'content_seeded'
+        ] &&
+        data.entityType in ['service_request', 'content_item', 'admin', 'file', 'system'] &&
+        data.entityId is string && data.entityId.size() >= 1 && data.entityId.size() <= 128 &&
+        data.summary is string && data.summary.size() >= 2 && data.summary.size() <= 400 &&
+        data.createdAt is timestamp;
+    }
+
+    /* ======================================================================
+       Collection Rules (Exact Blueprint Coverage)
+       ====================================================================== */
+
+    // 1. Admin Role Registry — strictly managed by verified admins only
+    match /admins/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(userId) &&
+        isAdmin() &&
+        isValidAdminRole(incoming()) &&
+        incoming().uid == userId &&
+        incoming().grantedBy == request.auth.uid &&
+        incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isValidId(userId) && isAdmin() && userId != request.auth.uid;
+    }
+
+    // 2. User Profiles (PII isolated; zero role/privilege fields allowed)
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(userId) &&
+        isOwner(userId) &&
+        isValidUserProfile(incoming(), userId) &&
+        incoming().email == request.auth.token.email &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(userId) &&
+        isValidUserProfile(incoming(), userId) &&
+        incoming().uid == existing().uid &&
+        incoming().email == existing().email &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          isAdmin() || (
+            isOwner(userId) &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'displayName', 'organization', 'jobTitle', 'phone',
+              'country', 'city', 'photoURL', 'preferredLang', 'updatedAt'
+            ])
+          )
+        );
+      allow delete: if isValidId(userId) && isAdmin();
+    }
+
+    // 3. Corporate Service Requests (public intake allowed with strict constraints)
+    match /service_requests/{requestId} {
+      allow get: if isValidId(requestId) && (
+        isAdmin() ||
+        (isVerifiedUser() && existing().ownerId == request.auth.uid)
+      );
+      allow list: if isAdmin() ||
+        (isVerifiedUser() && resource.data.ownerId == request.auth.uid);
+      allow create: if isValidId(requestId) &&
+        isValidServiceRequest(incoming()) &&
+        incoming().status == 'new' &&
+        incoming().adminNotes == '' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time && (
+          (isSignedIn() && incoming().ownerId == request.auth.uid) ||
+          (!isSignedIn() && incoming().ownerId == 'anonymous')
+        );
+      allow update: if isValidId(requestId) &&
+        isAdmin() &&
+        isValidServiceRequest(incoming()) &&
+        incoming().referenceId == existing().referenceId &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'status', 'adminNotes', 'updatedAt'
+        ]);
+      allow delete: if isValidId(requestId) && isAdmin();
+    }
+
+    // 4. Private Attachment Metadata
+    match /files/{fileId} {
+      allow get: if isValidId(fileId) && (
+        isAdmin() ||
+        (isVerifiedUser() && existing().ownerId == request.auth.uid)
+      );
+      allow list: if isAdmin() ||
+        (isVerifiedUser() && resource.data.ownerId == request.auth.uid);
+      allow create: if isValidId(fileId) &&
+        isValidFileRecord(incoming()) &&
+        incoming().fileId == fileId &&
+        incoming().createdAt == request.time && (
+          (isSignedIn() && incoming().ownerId == request.auth.uid) ||
+          (!isSignedIn() && incoming().ownerId == 'anonymous')
+        );
+      allow update: if isValidId(fileId) &&
+        isAdmin() &&
+        isValidFileRecord(incoming()) &&
+        incoming().fileId == existing().fileId &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'requestRef', 'originalName'
+        ]);
+      allow delete: if isValidId(fileId) && isAdmin();
+    }
+
+    // 5. CMS Content Items (published items publicly readable; drafts & writes admin-only)
+    match /content_items/{itemId} {
+      allow get: if isValidId(itemId) && (
+        existing().status == 'published' || isAdmin()
+      );
+      allow list: if resource.data.status == 'published' || isAdmin();
+      allow create: if isValidId(itemId) &&
+        isAdmin() &&
+        isValidContentItem(incoming()) &&
+        incoming().authorId == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(itemId) &&
+        isAdmin() &&
+        isValidContentItem(incoming()) &&
+        incoming().authorId == existing().authorId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'slug', 'kind', 'categoryEn', 'categoryAr',
+          'titleEn', 'titleAr', 'excerptEn', 'excerptAr',
+          'bodyEn', 'bodyAr', 'readTime', 'status',
+          'sortOrder', 'updatedAt'
+        ]);
+      allow delete: if isValidId(itemId) && isAdmin();
+    }
+
+    // 6. Immutable Append-Only Activity Logs
+    match /activity_logs/{logId} {
+      allow get: if isValidId(logId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(logId) &&
+        isAdmin() &&
+        isValidActivityLog(incoming()) &&
+        incoming().actorUid == request.auth.uid &&
+        incoming().actorEmail == request.auth.token.email &&
+        incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if false;
+    }
+  }
+}

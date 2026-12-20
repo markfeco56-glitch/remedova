@@ -1,0 +1,218 @@
+{
+  "company": {
+    "name": "REMEDOVA Medical Services",
+    "nameAr": "شركة ريميدوفا للخدمات الطبية المتكاملة (REMEDOVA)",
+    "slogan": "Healthcare with Confidence. Excellence with Purpose.",
+    "sloganAr": "رعاية صحية بثقة، وتميز هادف.",
+    "websiteLanguages": ["ar", "en", "de", "fr", "es", "ru", "pl", "it", "cs"],
+    "keyMetrics": {
+      "emergencyReadiness": "24/7 Emergency Readiness & Medical Operations Center",
+      "specializedDivisions": "4 Main Core Sectors (plus Medical Clinic Management)",
+      "safetyCompliance": "100% Focus on Safety Compliance"
+    }
+  },
+  "entries": [
+    {
+      "id": "company_identity",
+      "pinned": true,
+      "category": "Company Overview",
+      "titleEn": "About REMEDOVA Medical Services",
+      "titleAr": "عن شركة REMEDOVA للخدمات الطبية",
+      "keywords": [
+        "remedova", "about", "company", "who", "overview", "mission", "partner", "international",
+        "healthcare", "slogan", "confidence", "excellence", "purpose", "rimedova", "ريميدوفا",
+        "شركة", "نبذة", "من نحن", "تعريف", "شريك", "دولية", "رعاية صحية", "ثقة", "تميز"
+      ],
+      "contentEn": "REMEDOVA Medical Services ('Healthcare with Confidence. Excellence with Purpose.') is a strategic corporate healthcare partner delivering international-standard specialized medical services. REMEDOVA designs, manages, and operates integrated medical services across sports, energy & construction, and hospitality & tourism—bridging advanced clinical medicine with the real-world operational needs of clubs, mega-projects, and resorts. Operational highlights on the website include a 24/7 Medical Operations Center for emergencies and consultations, 4 core medical divisions, and strict safety compliance.",
+      "contentAr": "تُعد شركة REMEDOVA للخدمات الطبية (رعاية صحية بثقة، وتميز هادف) شريكاً استراتيجياً للرعاية الطبية المؤسسية بمعايير دولية. تتخصص الشركة في تصميم وإدارة وتشغيل منظومة خدمات طبية متكاملة لقطاعات الرياضة والطاقة والإنشاءات والضيافة والسياحة، مع غرفة عمليات طبية جاهزة على مدار الساعة 24/7 وأربعة قطاعات طبية متخصصة والتزام كامل بمعايير السلامة."
+    },
+    {
+      "id": "brand_symbolism",
+      "pinned": false,
+      "category": "Brand Identity",
+      "titleEn": "REMEDOVA Emblem, Symbolism & Core Values",
+      "titleAr": "هوية REMEDOVA ومعنى الشعار والقيم الأساسية",
+      "keywords": [
+        "logo", "emblem", "brand", "identity", "symbol", "caduceus", "protection", "innovation",
+        "trust", "r", "meaning", "شعار", "هوية", "حماية", "ابتكار", "ثقة", "عصا", "رمز"
+      ],
+      "contentEn": "REMEDOVA's emblem unites the letter R (symbolizing trust and continuity), the winged caduceus of medicine, and a rising figure expressing athletic performance and recovery. Its three core brand pillars are: Protection (medical readiness and strict safety procedures), Innovation (modern, technology-supported medical solutions), and Trust (qualified teams and documented compliance).",
+      "contentAr": "يجمع شعار REMEDOVA بين حرف R رمزاً للثقة والاستمرارية، وعصا الشفاء المجنحة رمز الطب، والشخصية الصاعدة التي تعبّر عن الأداء والتعافي. وتقوم هويتها على ثلاث ركائز: الحماية (جاهزية طبية وإجراءات سلامة صارمة)، والابتكار (حلول طبية حديثة مدعومة بالتقنية)، والثقة (فرق مؤهلة والتزام موثّق بالمعايير)."
+    },
+    {
+      "id": "vision_mission_values",
+      "pinned": false,
+      "category": "Corporate Pillars",
+      "titleEn": "Vision, Mission, Objectives & Values",
+      "titleAr": "الرؤية والرسالة والأهداف والقيم المؤسسية",
+      "keywords": [
+        "vision", "mission", "objectives", "goals", "values", "integrity", "safety", "compassion",
+        "transparency", "golden", "minute", "prevention", "رؤية", "رسالة", "أهداف", "قيم",
+        "نزاهة", "سلامة", "شفافية", "استجابة", "وقائي"
+      ],
+      "contentEn": "Vision: To be the premier, most trusted medical partner for sports, industrial, and hospitality institutions delivering world-class field and preventive healthcare. Mission: To provide safe, rapid-response, evidence-based medical services that safeguard lives, elevate athletic and occupational readiness, and enhance guest wellbeing. Objectives: Elevate medical safety readiness across stadiums, industrial sites, and hotels; implement proactive preventive screening programs; minimize emergency response times to the golden-minute benchmark; and promote accessible health awareness. Values: Clinical professionalism & integrity, safety first with strict quality compliance, rapid response & operational readiness, and compassion & transparency.",
+      "contentAr": "الرؤية: أن تكون الشريك الطبي الأول والأكثر موثوقية للمؤسسات الرياضية والصناعية والفندقية في تقديم رعاية ميدانية ووقائية بمعايير عالمية. الرسالة: تقديم خدمات طبية آمنة وسريعة الاستجابة ومبنية على الأدلة العلمية لحماية الأرواح ودعم الجاهزية الرياضية والمهنية وتعزيز راحة الضيوف. الأهداف: رفع جاهزية السلامة الطبية، تطبيق الفحص الوقائي المبكر، تقليص زمن الاستجابة الطارئة للدقائق الذهبية، ونشر الوعي الصحي. القيم: الاحترافية والنزاهة، السلامة أولاً، سرعة الاستجابة، والإنسانية والشفافية."
+    },
+    {
+      "id": "why_choose_remedova",
+      "pinned": false,
+      "category": "Corporate Advantages",
+      "titleEn": "Why Organizations Partner With REMEDOVA",
+      "titleAr": "مزايا الشراكة ولماذا تختارنا المؤسسات",
+      "keywords": [
+        "why", "choose", "advantage", "partnership", "partner", "contract", "b2b", "corporate",
+        "hse", "reporting", "referral", "hospital", "compliance", "staff", "qualified", "kpi",
+        "لماذا", "مزايا", "شراكة", "تعاقد", "عقود", "تقارير", "كوادر", "جودة", "تعاون", "عرض"
+      ],
+      "contentEn": "Why Organizations Choose REMEDOVA: 1) Flexible corporate contracts tailored to each club, project site, or resort hotel. 2) Seamless integration across preventive screening, field medical presence, and rapid hospital referral. 3) Documented medical reporting supporting HSE departments and sports boards. 4) Strict compliance with national healthcare regulations and international safety standards. Key partnership strengths: clinical governance & documentation, rapid golden-minute field intervention, modern medical equipment & KPI audits, experienced physicians/paramedics/nurses, strict infection control & HSE licensing, and custom-built programs.",
+      "contentAr": "تختار المؤسسات REMEDOVA لما توفره من عقود تشغيل مرنة مصممة لكل نادٍ أو موقع عمل أو فندق، وتكامل شامل بين الفحص الوقائي والتواجد الميداني والإحالة السريعة للمستشفيات، وتقارير طبية موثقة تدعم إدارات السلامة المهنية (HSE) والأندية، والتزام صارم باللوائح الصحية، إضافةً إلى الكوادر المؤهلة وسرعة الاستجابة والتجهيزات الحديثة."
+    },
+    {
+      "id": "sector_sports_medicine",
+      "pinned": false,
+      "category": "Sector 1: Sports Medicine",
+      "titleEn": "Sports Medicine Services (Clubs, Athletes & Academies)",
+      "titleAr": "الخدمات الطبية الرياضية (الأندية واللاعبون والأكاديميات)",
+      "keywords": [
+        "sports", "medicine", "football", "player", "players", "athlete", "athletes", "club", "clubs",
+        "academy", "academies", "screening", "pre-participation", "cardiac", "ecg", "musculoskeletal",
+        "fitness", "season", "injury", "prevention", "sport", "رياضي", "رياضة", "أندية", "نادي",
+        "لاعب", "لاعبين", "كرة", "أكاديمية", "أكاديميات", "لياقة", "قلب", "فحوصات", "موسم", "إصابات"
+      ],
+      "contentEn": "Division A — Sports Medicine Services (Request link: request.html?service=sports-events): REMEDOVA delivers specialized clinical and preventive care for football players, champions, sports clubs, and youth academies. Core offerings include: 1) Comprehensive medical examinations for football players and champions inside clubs. 2) Pre-participation medical screenings (cardiac evaluations such as resting ECG, cardiopulmonary exams, musculoskeletal stability, and fitness assessments). 3) Continuous medical follow-up and injury prevention programs throughout the season. 4) End-to-end medical services tailored for sports clubs and academies.",
+      "contentAr": "القطاع الأول — الخدمات الطبية الرياضية (رابط الطلب: request.html?service=sports-events): رعاية طبية ووقائية متخصصة للاعبي كرة القدم والأبطال والأندية والأكاديميات الرياضية، وتشمل: الكشف الطبي الشامل داخل الأندية، وفحوصات ما قبل المشاركة الرياضية (تقييم القلب وتخطيط القلب ECG واللياقة والجهاز العضلي والحركي)، والمتابعة الطبية المستمرة والوقاية من الإصابات طوال الموسم، وتوفير منظومة طبية متكاملة للأندية والأكاديميات."
+    },
+    {
+      "id": "sector_event_coverage",
+      "pinned": false,
+      "category": "Sector 2: Medical Event Coverage",
+      "titleEn": "Sports & Medical Event Coverage (Tournaments, Matches & Camps)",
+      "titleAr": "التأمين والتغطية الطبية للبطولات والمباريات والفعاليات",
+      "keywords": [
+        "event", "events", "tournament", "tournaments", "match", "matches", "camp", "camps",
+        "stadium", "spectator", "crowd", "ambulance", "ambulances", "first-aid", "first aid",
+        "pitch", "trauma", "emergency", "standby", "coverage", "بطولة", "بطولات", "مباراة", "مباريات",
+        "فعالية", "فعاليات", "ملعب", "ملاعب", "جماهير", "إسعاف", "سيارات إسعاف", "إسعافات",
+        "معسكرات", "تأمين طبي", "تغطية طبية"
+      ],
+      "contentEn": "Division B — Medical Event Coverage / Sports Events Medical Coverage (Request link: request.html?service=sports-events): Comprehensive pitch-side and spectator medical protection for local and international competitions, official matches, tournaments, and training camps. Includes: 1) Deployment of integrated, emergency-trained field medical teams. 2) Equipped ambulances tailored to the scale and nature of each event. 3) Full medical coverage for matches, tournaments, and training camps. 4) Immediate emergency response for acute trauma and on-pitch incidents. 5) Setup and equipping of accessible first-aid stations with clear ambulance corridors across venues.",
+      "contentAr": "القطاع الثاني — التأمين الطبي للبطولات والفعاليات (رابط الطلب: request.html?service=sports-events): تغطية طبية شاملة للاعبين والجماهير في البطولات المحلية والدولية والمباريات الرسمية والمعسكرات التدريبية، وتشمل: توفير أطقم طبية ميدانية مؤهلة لإدارة الطوارئ، وتوفير سيارات إسعاف مجهزة حسب حجم الفعالية، والاستجابة الفورية لإصابات الملاعب والطوارئ، وتجهيز نقاط الإسعافات الأولية داخل مواقع الفعاليات مع مسارات إخلاء واضحة."
+    },
+    {
+      "id": "sector_occupational_industrial",
+      "pinned": false,
+      "category": "Sector 3: Occupational Healthcare",
+      "titleEn": "Occupational Healthcare: Construction Sites & Oil & Gas Sector",
+      "titleAr": "الرعاية الصحية المهنية: المواقع الإنشائية وقطاع البترول والغاز",
+      "keywords": [
+        "occupational", "industrial", "construction", "oil", "gas", "petroleum", "energy", "site",
+        "sites", "remote", "oilfield", "worker", "workers", "engineer", "engineers", "hse",
+        "pre-employment", "periodic", "fitness-for-duty", "evacuation", "heat", "clinic", "resident",
+        "rotational", "licensing", "مهني", "الطب المهني", "إنشائية", "إنشاءات", "بترول", "بترولية",
+        "نفط", "غاز", "طاقة", "مواقع", "موقع", "عاملين", "عمال", "مهندسين", "سلامة مهنية", "عيادة موقع",
+        "مناوبة", "توظيف", "لياقة مهنية", "إخلاء"
+      ],
+      "contentEn": "Division C — Occupational Healthcare / Industrial, Construction & Oil & Gas Medical Services (Request links: request.html?service=construction for Construction Sites, request.html?service=oil-gas for Oil & Gas Sector): Specialized occupational medicine and remote site clinics aligned with HSE licensing standards. Includes: 1) Pre-employment and periodic medical examinations for workers and engineers. 2) Specialized occupational screenings and fitness-for-duty assessments. 3) Resident and rotational medical teams and onsite clinics for construction projects and petroleum/industrial facilities. 4) Project-wide medical coverage planning, heat-stress prevention, and treatment/hospital referral pathways. 5) Compliant emergency medical response services aligned with regulatory licenses.",
+      "contentAr": "القطاع الثالث — الرعاية الصحية المهنية للمواقع الإنشائية وقطاع البترول والغاز (روابط الطلب: request.html?service=construction للمشاريع الإنشائية، أو request.html?service=oil-gas لقطاع البترول والغاز): حلول الطب المهني وعيادات المواقع النائية والصناعية وفق اشتراطات السلامة المهنية HSE والتراخيص المعتمدة، وتشمل: الكشف الطبي الابتدائي والدوري للعاملين والمهندسين، وتقييم اللياقة المهنية، وتوفير الأطقم الطبية المقيمة والمناوبة والعيادات الميدانية، وخطط التغطية والإخلاء الطبي الطارئ والتنسيق مع المستشفيات المعتمدة."
+    },
+    {
+      "id": "sector_clinic_management",
+      "pinned": false,
+      "category": "Additional Core Service",
+      "titleEn": "Medical Clinic Management & Healthcare Operations",
+      "titleAr": "إدارة وتشغيل العيادات والمرافق الطبية",
+      "keywords": [
+        "clinic", "clinics", "management", "manage", "operate", "facility", "facilities", "hospital",
+        "staffing", "medical team", "teams", "equipment", "licensing", "operations", "عيادة",
+        "عيادات", "إدارة", "تشغيل", "منشأة", "مرافق طبية", "تجهيز", "تراخيص", "أطقم طبية"
+      ],
+      "contentEn": "Medical Clinic Management (Request link: request.html?service=clinic-management): Dedicated service for establishing, equipping, staffing, and operating medical clinics and healthcare facilities for corporate sites, hotels, resorts, and medical entities. REMEDOVA provides qualified medical teams (physicians, nurses, paramedics), clinical governance, documentation, infection-control protocols, and medical facility operations tailored to client scope and timeline.",
+      "contentAr": "إدارة وتشغيل العيادات الطبية (رابط الطلب: request.html?service=clinic-management): خدمة متكاملة لتأسيس وتجهيز وإدارة وتشغيل العيادات والمرافق الطبية بتوفير الأطباء والممرضين والمسعفين المؤهلين، مع الحوكمة السريرية وإجراءات مكافحة العدوى والتشغيل الطبي المتكامل للمؤسسات والفنادق والمواقع."
+    },
+    {
+      "id": "sector_hotel_tourism",
+      "pinned": false,
+      "category": "Sector 4: Hotel & Tourism Healthcare",
+      "titleEn": "Hotel & Tourism Healthcare Services",
+      "titleAr": "الخدمات الطبية للفنادق والمنتجعات والسياحة",
+      "keywords": [
+        "hotel", "hotels", "resort", "resorts", "tourism", "tourist", "tourists", "guest", "guests",
+        "hospitality", "multilingual", "traveler", "foreign", "in-room", "insurance", "referral",
+        "coastal", "فندق", "فنادق", "سياحة", "سياح", "سائح", "منتجع", "منتجعات", "نزلاء", "ضيافة",
+        "متعددة اللغات", "عيادة فندقية", "تأمين", "إحالة"
+      ],
+      "contentEn": "Division D — Hotel & Tourism Healthcare (Request link: request.html?service=hotel-tourism): Discreet, multilingual medical care inside hotels and resorts for international travelers and guests. Includes: 1) Establishing and operating fully equipped on-site medical clinics inside hotels and resorts. 2) Qualified physicians and nurses trained in hospitality medical care. 3) Culturally sensitive, multilingual care for foreign tourists. 4) Prompt in-clinic and in-room medical consultations for hotel guests. 5) Direct coordination with accredited hospitals, medical authorities, and travel insurers when referral is needed. 6) Ongoing healthcare support for tourists throughout their stay.",
+      "contentAr": "القطاع الرابع — الرعاية الطبية للفنادق والسياحة (رابط الطلب: request.html?service=hotel-tourism): رعاية طبية فورية ومتعددة اللغات لنزلاء الفنادق والمنتجعات السياحية، وتشمل: تأسيس وتشغيل العيادات الطبية المتكاملة داخل الفنادق، وتوفير أطباء وممرضين مؤهلين للتعامل مع الحالات اليومية والطارئة، وتقديم رعاية متخصصة للسائح الأجنبي، والاستشارات الطبية داخل العيادة أو الغرفة، والتنسيق المباشر مع المستشفيات المعتمدة وشركات التأمين عند الحاجة للإحالة."
+    },
+    {
+      "id": "service_request_workflow",
+      "pinned": false,
+      "category": "Service Requests & Quotes",
+      "titleEn": "How to Request a Service, Quote, or Consultation",
+      "titleAr": "كيفية طلب خدمة أو عرض سعر أو حجز استشارة",
+      "keywords": [
+        "request", "quote", "quotation", "price", "pricing", "cost", "book", "booking", "consultation",
+        "proposal", "rfp", "form", "submit", "attachment", "pdf", "duration", "headcount", "start date",
+        "طلب", "خدمة", "سعر", "أسعار", "تكلفة", "عرض سعر", "حجز", "استشارة", "نموذج", "تقديم", "مستند"
+      ],
+      "contentEn": "Visitors can request any REMEDOVA service, quotation, or corporate consultation through the dedicated Request a Service page (request.html). Smart service pre-selection links: Sports Medicine & Events (request.html?service=sports-events), Hotel & Tourism Healthcare (request.html?service=hotel-tourism), Medical Clinic Management (request.html?service=clinic-management), Construction Sites Medical Coverage (request.html?service=construction), Oil & Gas Sector Medical Services (request.html?service=oil-gas), and General Consultation / Corporate Proposal (request.html?service=consultation). The form collects: Personal & Company info (Full Name, Organization, Job Title, Business Email, Phone, Country, City), Service info (Service Required, Organization Type such as Hotel/Resort, Sports Organization, Construction Company, Oil & Gas Company, Hospital/Medical Facility, Corporate/Business, Other; Project/Event Name, Expected Start Date, Duration, Headcount), Detailed Requirements, Preferred Contact Method (Email, Phone, or WhatsApp), and optional file attachment (PDF, DOC, DOCX, TXT, PNG, JPG up to 10 MB). Pricing is not fixed online—proposals are customized after reviewing operational scope.",
+      "contentAr": "يمكن للعملاء والمؤسسات طلب أي خدمة أو عرض سعر أو استشارة عبر صفحة طلب الخدمة المتخصصة (request.html). تدعم الصفحة اختيار الخدمة تلقائياً عبر الروابط: الطب الرياضي والفعاليات (request.html?service=sports-events)، الفنادق والسياحة (request.html?service=hotel-tourism)، إدارة العيادات الطبية (request.html?service=clinic-management)، المواقع الإنشائية (request.html?service=construction)، قطاع البترول والغاز (request.html?service=oil-gas)، أو الاستشارة العامة (request.html?service=consultation). كما تتيح إرفاق ملفات المواصفات (PDF/Word/صور حتى 10 ميجابايت) وتحديد وسيلة التواصل المفضلة (البريد الإلكتروني أو الهاتف أو واتساب). يتم إعداد عروض الأسعار بشكل مخصص وفق نطاق المشروع وعدد الكوادر والموقع ولا توجد أسعار ثابتة منشورة."
+    },
+    {
+      "id": "contact_channels",
+      "pinned": true,
+      "category": "Contact Information",
+      "titleEn": "Official Contact Channels & Operating Hours",
+      "titleAr": "قنوات التواصل الرسمية وساعات العمل",
+      "keywords": [
+        "contact", "phone", "call", "number", "whatsapp", "email", "mail", "hours", "location",
+        "address", "24/7", "emergency desk", "team", "reach", "تواصل", "اتصال", "هاتف", "رقم",
+        "واتساب", "بريد", "إيميل", "ساعات العمل", "موقع", "عنوان", "فريق"
+      ],
+      "contentEn": "Contact details currently displayed on the REMEDOVA website: Direct Phone / 24/7 Operations Hotline: +20 100 000 0000; Instant WhatsApp Desk: +20 100 000 0000; Corporate Email: info@pro-medservices.example; Operating Hours: Emergency operations 24/7, Administration 9:00 AM – 6:00 PM; Headquarters label on site: Administrative & Medical District (note: the site notes these sample contact details are customizable for deployment). Visitors can also submit inquiries via request.html or the quick contact/consultation forms on index.html.",
+      "contentAr": "بيانات التواصل المنشورة حالياً على موقع REMEDOVA: رقم الهاتف الموحد والطوارئ 24/7: +20 100 000 0000؛ واتساب المباشر: +20 100 000 0000؛ البريد الإلكتروني: info@pro-medservices.example؛ ساعات العمل: عمليات الطوارئ على مدار الساعة 24/7 والإدارة من 9 صباحاً حتى 6 مساءً. (ملاحظة: يوضح الموقع أن بيانات التواصل هذه نماذج قابلة للتحديث). كما يمكن إرسال الطلبات مباشرة عبر صفحة request.html."
+    },
+    {
+      "id": "medical_education_guides",
+      "pinned": false,
+      "category": "Health & Operational Guides",
+      "titleEn": "REMEDOVA Medical Guides & Safety Best Practices",
+      "titleAr": "الأدلة الطبية وإرشادات السلامة الميدانية من REMEDOVA",
+      "keywords": [
+        "guide", "article", "tips", "awareness", "hydration", "warm-up", "heat stress", "blood pressure",
+        "coastal", "stadium", "evacuation", "travel", "ecg", "توعية", "نصائح", "مقال", "إرشادات",
+        "ترطيب", "إحماء", "إجهاد حراري", "سفر", "طوارئ الملاعب"
+      ],
+      "contentEn": "REMEDOVA's medical knowledge base includes operational safety guidance across its sectors: 1) Pre-Season Football Screening (history, cardiopulmonary exam, resting ECG, musculoskeletal stability). 2) Remote Oilfield & Construction Readiness (fitness-for-duty screenings, heat-stress & noise prevention, shaded rest breaks, vital-sign checks, HSE-equipped clinics, accredited hospital evacuation routes). 3) Hotel & Resort Guest Care (early consultation for dehydration, fever, or travel illness; direct hospital & travel-insurer coordination). 4) Tournament Emergency Action Plans (clearly signposted first-aid posts and unobstructed ambulance corridors before kickoff). 5) Preventive tips: consistent hydration/electrolytes, 15-minute dynamic warm-ups, periodic blood pressure/occupational checks, and early travel clinic consultations.",
+      "contentAr": "تشمل المعرفة الطبية المنشورة في ملفات REMEDOVA إرشادات وقائية وتشغيلية عبر القطاعات: دليل الفحص الطبي قبل الموسم للاعبي كرة القدم (التاريخ الطبي وفحص القلب وتخطيط ECG واللياقة العضلية)، وأساسيات الجاهزية الطبية في المواقع البترولية والإنشائية (الوقاية من الإجهاد الحراري وفترات الراحة المظللة ومسارات الإخلاء للمستشفيات المعتمدة)، ودور العيادات الفندقية في رعاية المسافرين والتنسيق مع التأمين، وخطط الطوارئ الطبية للملاعب بتوزيع نقاط الإسعافات الأولية وتأمين مسارات سيارات الإسعاف."
+    },
+    {
+      "id": "multilingual_website_info",
+      "pinned": false,
+      "category": "Website & Accessibility",
+      "titleEn": "Multilingual Support & Website Navigation",
+      "titleAr": "اللغات المدعومة وتجربة الموقع",
+      "keywords": [
+        "language", "languages", "arabic", "english", "german", "french", "spanish", "russian",
+        "polish", "italian", "czech", "rtl", "ltr", "dark mode", "لغة", "لغات", "عربي", "إنجليزي",
+        "ترجمة", "وضع داكن"
+      ],
+      "contentEn": "The REMEDOVA website supports 9 languages with instant switching and persistent selection: Arabic (RTL), English, German, French, Spanish, Russian, Polish, Italian, and Czech, along with Light and Dark themes. The REMEDOVA AI Assistant responds fluently in English, Arabic, and the visitor's preferred language.",
+      "contentAr": "يدعم موقع REMEDOVA تسع لغات مع حفظ اختيار اللغة وتبديل اتجاه الصفحة تلقائياً: العربية (من اليمين لليسار RTL)، الإنجليزية، الألمانية، الفرنسية، الإسبانية، الروسية، البولندية، الإيطالية، والتشيكية، بالإضافة إلى الوضعين الفاتح والداكن. كما يتحدث مساعد REMEDOVA الذكي بطلاقة باللغتين العربية والإنجليزية ولغة الزائر."
+    },
+    {
+      "id": "safety_and_medical_policy",
+      "pinned": true,
+      "category": "Medical Safety & Accuracy Policy",
+      "titleEn": "Medical Safety Boundaries & No-Invention Policy",
+      "titleAr": "سياسة السلامة الطبية والدقة المعلوماتية",
+      "keywords": [
+        "emergency", "chest pain", "bleeding", "sick", "pain", "symptom", "symptoms", "diagnose",
+        "diagnosis", "medicine", "medication", "drug", "prescription", "dose", "treatment", "hurt",
+        "injury", "accident", "طوارئ", "ألم", "مرض", "تشخيص", "دواء", "علاج", "وصفة", "نزيف", "إصابة", "مريض"
+      ],
+      "contentEn": "Mandatory REMEDOVA AI Assistant Policy: 1) Do NOT diagnose patients or medical conditions, do NOT prescribe medications or dosages, and do NOT give emergency medical treatment instructions as a substitute for clinical care. 2) If a visitor describes an urgent medical symptom or active emergency, advise them to call local emergency services or seek immediate in-person medical attention right away, and clearly distinguish general corporate healthcare information from personal clinical medical advice. 3) NEVER invent prices, contract rates, certification/license numbers, doctors' names, office street addresses, or unverified facts; direct inquiries about unavailable details or custom pricing to request.html or the REMEDOVA team.",
+      "contentAr": "سياسة السلامة والدقة لمساعد REMEDOVA: 1) لا يقدم المساعد تشخيصاً طبياً ولا يصف أدوية أو جرعات ولا يقدم تعليمات علاجية بديلة عن الرعاية الطبية المتخصصة. 2) في الحالات الطبية الطارئة أو الأعراض الحادة، يجب توجيه الزائر فوراً للاتصال بخدمات الطوارئ المحلية أو التوجه لأقرب رعاية طبية، مع التمييز الواضح بين المعلومات المؤسسية للشركة والاستشارة الطبية الشخصية. 3) يُمنع اختلاق أي أسعار أو شهادات أو تراخيص أو عناوين أو أسماء أطباء غير موثقة، ويتم توجيه الاستفسارات التفصيلية لصفحة request.html أو فريق REMEDOVA."
+    }
+  ]
+}

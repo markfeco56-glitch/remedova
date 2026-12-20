@@ -1,0 +1,433 @@
+{
+  "entities": {
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Trusted administrator role document keyed by Firebase Auth UID. Existence grants verified admin privileges.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128,
+          "description": "Firebase Auth UID of the administrator."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160,
+          "description": "Verified email address of the administrator."
+        },
+        "grantedBy": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128,
+          "description": "UID of the admin who granted this role."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when admin privileges were granted."
+        }
+      },
+      "required": ["uid", "email", "grantedBy", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user profile PII document strictly restricted to the owning user or verified admins.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "organization": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "jobTitle": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "country": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "city": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "preferredLang": {
+          "type": "string",
+          "enum": ["ar", "en", "de", "fr", "es", "ru", "pl", "it", "cs"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "email", "preferredLang", "createdAt", "updatedAt"]
+    },
+    "ServiceRequest": {
+      "title": "ServiceRequest",
+      "description": "Corporate medical service request or consultation submitted from REMEDOVA forms.",
+      "type": "object",
+      "properties": {
+        "referenceId": {
+          "type": "string",
+          "pattern": "^REM-[0-9]{8}-[A-F0-9]{6}$",
+          "maxLength": 32
+        },
+        "source": {
+          "type": "string",
+          "enum": ["request-page", "quick-contact", "consult-modal"]
+        },
+        "ownerId": {
+          "type": "string",
+          "pattern": "^(anonymous|[a-zA-Z0-9_\\-]+)$",
+          "maxLength": 128
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "organization": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "jobTitle": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 40
+        },
+        "country": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "city": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "service": {
+          "type": "string",
+          "enum": ["sports-events", "hotel-tourism", "clinic-management", "construction", "oil-gas", "consultation"]
+        },
+        "organizationType": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "projectName": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "startDate": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "duration": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "headcount": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "requirements": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 5000
+        },
+        "preferredContact": {
+          "type": "string",
+          "enum": ["Email", "Phone", "WhatsApp"]
+        },
+        "attachmentFileId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "attachmentName": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "attachmentBytes": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["new", "in_review", "contacted", "approved", "completed", "archived"]
+        },
+        "adminNotes": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "referenceId",
+        "source",
+        "ownerId",
+        "fullName",
+        "phone",
+        "service",
+        "requirements",
+        "preferredContact",
+        "status",
+        "adminNotes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FileRecord": {
+      "title": "FileRecord",
+      "description": "Metadata for private uploaded RFP/scope attachments stored securely on the backend server.",
+      "type": "object",
+      "properties": {
+        "fileId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "ownerId": {
+          "type": "string",
+          "pattern": "^(anonymous|[a-zA-Z0-9_\\-]+)$",
+          "maxLength": 128
+        },
+        "requestRef": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "originalName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "mimeType": {
+          "type": "string",
+          "enum": [
+            "application/pdf",
+            "application/msword",
+            "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            "text/plain",
+            "image/png",
+            "image/jpeg"
+          ]
+        },
+        "sizeBytes": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["fileId", "ownerId", "originalName", "mimeType", "sizeBytes", "createdAt"]
+    },
+    "ContentItem": {
+      "title": "ContentItem",
+      "description": "CMS-managed bilingual articles, health tips, awareness cards, and corporate announcements.",
+      "type": "object",
+      "properties": {
+        "slug": {
+          "type": "string",
+          "pattern": "^[a-z0-9\\-]+$",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["article", "tip", "awareness", "announcement"]
+        },
+        "categoryEn": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "categoryAr": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "titleEn": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 200
+        },
+        "titleAr": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 200
+        },
+        "excerptEn": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "excerptAr": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "bodyEn": {
+          "type": "string",
+          "maxLength": 8000
+        },
+        "bodyAr": {
+          "type": "string",
+          "maxLength": 8000
+        },
+        "readTime": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "published"]
+        },
+        "authorId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "sortOrder": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "slug",
+        "kind",
+        "categoryEn",
+        "categoryAr",
+        "titleEn",
+        "titleAr",
+        "status",
+        "authorId",
+        "sortOrder",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Immutable append-only audit trail recording administrative operations.",
+      "type": "object",
+      "properties": {
+        "actorUid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "actorEmail": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "action": {
+          "type": "string",
+          "enum": [
+            "request_status_updated",
+            "request_deleted",
+            "content_created",
+            "content_updated",
+            "content_deleted",
+            "admin_granted",
+            "admin_revoked",
+            "file_deleted",
+            "content_seeded"
+          ]
+        },
+        "entityType": {
+          "type": "string",
+          "enum": ["service_request", "content_item", "admin", "file", "system"]
+        },
+        "entityId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 400
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["actorUid", "actorEmail", "action", "entityType", "entityId", "summary", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRole" },
+      "description": "Administrator role registry. Existence grants admin privileges; writable only by existing verified admins."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile PII documents restricted to owner or verified admins."
+    },
+    "/service_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/ServiceRequest" },
+      "description": "Corporate medical service requests. Public create forced to status='new'; reads restricted to owner or admin."
+    },
+    "/files/{fileId}": {
+      "schema": { "$ref": "#/entities/FileRecord" },
+      "description": "Private attachment metadata linked to server-confined file storage."
+    },
+    "/content_items/{itemId}": {
+      "schema": { "$ref": "#/entities/ContentItem" },
+      "description": "Bilingual CMS articles, health tips, awareness notices, and announcements."
+    },
+    "/activity_logs/{logId}": {
+      "schema": { "$ref": "#/entities/ActivityLog" },
+      "description": "Immutable append-only admin audit log collection."
+    }
+  }
+}

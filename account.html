@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sign in to manage your REMEDOVA profile and track your corporate medical service requests.">
+  <title>Client Account &amp; Profile | REMEDOVA</title>
+  <meta name="theme-color" content="#0A2240">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/logo/favicon-64.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="portal-page">
+
+  <header class="site-header" id="siteHeader">
+    <div class="container navbar">
+      <a href="index.html#home" class="brand" aria-label="REMEDOVA Medical Services">
+        <img class="brand__mark" src="assets/logo/remedova-mark.webp" alt="" width="59" height="54">
+        <span class="brand__text">
+          <span class="brand__name">REMEDOVA</span>
+          <span class="brand__tagline">MEDICAL SERVICES</span>
+        </span>
+      </a>
+
+      <nav aria-label="Main Navigation">
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html#home" class="nav-link">Home</a></li>
+          <li><a href="index.html#services" class="nav-link">Medical Services</a></li>
+          <li><a href="request.html" class="nav-link">Request a Service</a></li>
+          <li><a href="account.html" class="nav-link is-active">Account</a></li>
+          <li id="navAdminItem" hidden><a href="admin.html" class="nav-link">Admin Dashboard</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="theme-switch" id="portalThemeToggle" aria-label="Toggle Dark Mode">
+          <span id="portalThemeLabel">Dark</span>
+        </button>
+        <button type="button" class="nav-auth-link" id="portalLangToggle">AR</button>
+        <a href="request.html?service=consultation" class="btn btn--primary btn--sm">Request Service</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="portal-hero">
+    <div class="container portal-hero__inner">
+      <div>
+        <h1 class="portal-hero__title" id="accHeroTitle">REMEDOVA Account Portal</h1>
+        <p class="portal-hero__sub" id="accHeroSub">Sign in to manage your corporate profile, track submitted service requests in real time, and download attachments securely.</p>
+      </div>
+      <div class="portal-hero__actions">
+        <a href="admin.html" class="btn btn--outline-white btn--sm" id="heroAdminBtn" hidden>Open Admin Dashboard</a>
+        <button type="button" class="btn btn--outline-white btn--sm" id="signOutBtn" hidden>Sign Out</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="container portal-main">
+    <div id="portalAlert" class="portal-banner portal-banner--info" hidden role="status" aria-live="polite"></div>
+
+    <!-- Loading state -->
+    <div id="authLoading" class="portal-card" style="text-align:center;">
+      <p id="loadingText">Verifying session securely...</p>
+    </div>
+
+    <!-- Signed-out View -->
+    <div id="signedOutView" class="auth-shell" hidden>
+      <div class="portal-card">
+        <div class="auth-brand-top">
+          <img src="assets/logo/remedova-mark.webp" alt="REMEDOVA">
+          <div>
+            <h2 class="portal-card__title" id="authCardTitle">Sign in to REMEDOVA</h2>
+            <p class="portal-card__sub" id="authCardSub">Secure client &amp; administrator authentication.</p>
+          </div>
+        </div>
+
+        <button type="button" class="auth-google-btn" id="googleSignInBtn">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.4H12v4.6h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/>
+            <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.2 0-5.8-2.1-6.8-5H1.2v3.1A12 12 0 0 0 12 24z"/>
+            <path fill="#FBBC05" d="M5.2 14.3a7.1 7.1 0 0 1 0-4.6V6.6H1.2a12 12 0 0 0 0 10.8l4-3.1z"/>
+            <path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A11.9 11.9 0 0 0 12 0 12 12 0 0 0 1.2 6.6l4 3.1c1-2.9 3.6-4.9 6.8-4.9z"/>
+          </svg>
+          <span id="googleBtnLabel">Continue with Google</span>
+        </button>
+
+        <div class="auth-divider" id="orEmailDivider">or use email &amp; password</div>
+
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="auth-tab is-active" data-auth-mode="login" id="tabLogin">Sign In</button>
+          <button type="button" class="auth-tab" data-auth-mode="register" id="tabRegister">Create Account</button>
+        </div>
+
+        <form id="emailAuthForm" novalidate>
+          <div class="form-group" id="registerNameWrap" hidden>
+            <label class="form-label" for="authName" id="lblAuthName">Full Name</label>
+            <input type="text" id="authName" class="form-control" maxlength="120" autocomplete="name" placeholder="Dr. Ahmed Hassan">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="authEmail" id="lblAuthEmail">Email Address</label>
+            <input type="email" id="authEmail" class="form-control" required maxlength="160" autocomplete="email" placeholder="name@company.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="authPassword" id="lblAuthPassword">Password</label>
+            <input type="password" id="authPassword" class="form-control" required minlength="6" autocomplete="current-password" placeholder="••••••••">
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin:0.8rem 0 1rem;">
+            <button type="button" class="auth-link-btn" id="forgotPasswordBtn">Forgot password?</button>
+          </div>
+          <button type="submit" class="btn btn--primary" id="emailSubmitBtn" style="width:100%;">Sign In</button>
+        </form>
+
+        <div class="auth-note" id="authProviderNote">
+          Google Sign-In is pre-configured and ready. To also enable Email/Password registration, turn on the Email/Password provider in your Firebase Console &rarr; Authentication &rarr; Sign-in method.
+        </div>
+      </div>
+    </div>
+
+    <!-- Signed-in View -->
+    <div id="signedInView" hidden>
+      <div id="verifyBanner" class="portal-banner portal-banner--warn" hidden>
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;">
+          <span id="verifyBannerText">Please verify your email address to unlock full profile and request tracking access.</span>
+          <button type="button" class="btn btn--outline-medical btn--sm" id="resendVerifyBtn">Resend Verification Email</button>
+        </div>
+      </div>
+
+      <div class="account-grid">
+        <!-- Profile Column -->
+        <section class="portal-card">
+          <div class="user-summary">
+            <div class="user-avatar" id="userAvatar">R</div>
+            <div>
+              <h2 class="portal-card__title" id="userDisplayNameHeading">—</h2>
+              <p class="portal-card__sub" id="userEmailText">—</p>
+              <div style="margin-top:0.35rem;">
+                <span class="role-badge" id="userRoleBadge">Regular User</span>
+              </div>
+            </div>
+          </div>
+
+          <form id="profileForm" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="profName" id="lblProfName">Full Name</label>
+              <input type="text" id="profName" class="form-control" required maxlength="120">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="profOrg" id="lblProfOrg">Company / Organization</label>
+              <input type="text" id="profOrg" class="form-control" maxlength="160">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="profTitle" id="lblProfTitle">Job Title</label>
+              <input type="text" id="profTitle" class="form-control" maxlength="120">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="profPhone" id="lblProfPhone">Phone / WhatsApp</label>
+              <input type="tel" id="profPhone" class="form-control" maxlength="40">
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="profCountry" id="lblProfCountry">Country</label>
+                <input type="text" id="profCountry" class="form-control" maxlength="80">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="profCity" id="lblProfCity">City</label>
+                <input type="text" id="profCity" class="form-control" maxlength="80">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="profLang" id="lblProfLang">Preferred Language</label>
+              <select id="profLang" class="form-control">
+                <option value="ar">العربية (AR)</option>
+                <option value="en">English (EN)</option>
+                <option value="de">Deutsch (DE)</option>
+                <option value="fr">Français (FR)</option>
+                <option value="es">Español (ES)</option>
+                <option value="ru">Русский (RU)</option>
+                <option value="pl">Polski (PL)</option>
+                <option value="it">Italiano (IT)</option>
+                <option value="cs">Čeština (CS)</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn--primary" id="saveProfileBtn" style="width:100%;margin-top:0.75rem;">Save Profile</button>
+          </form>
+        </section>
+
+        <!-- Requests History Column -->
+        <section class="portal-card">
+          <div class="portal-card__head">
+            <div>
+              <h2 class="portal-card__title" id="myRequestsTitle">My Service Requests</h2>
+              <p class="portal-card__sub" id="myRequestsSub">Real-time status tracking for requests submitted under your account.</p>
+            </div>
+            <a href="request.html" class="btn btn--outline-medical btn--sm" id="newReqCta">+ New Request</a>
+          </div>
+
+          <div id="myRequestsContainer">
+            <div class="empty-state" id="myRequestsLoading">Loading your service requests...</div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="js/account.js"></script>
+  <script src="js/chatbot.js" defer></script>
+</body>
+</html>

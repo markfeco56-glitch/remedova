@@ -1,0 +1,8 @@
+{
+  "name": "REMEDOVA Medical Services",
+  "description": "Official multilingual corporate healthcare platform for REMEDOVA Medical Services with integrated AI customer assistant, service request workflow, and specialized sports, occupational, event, and hospitality medical divisions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

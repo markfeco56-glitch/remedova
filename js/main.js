@@ -8,6 +8,18 @@
   const STORAGE_LANG_KEY = "promed_lang";
   const STORAGE_THEME_KEY = "promed_theme";
   const STORAGE_VIDEOS_KEY = "promed_custom_videos";
+  const SUPPORTED_LANGS = ["ar", "en", "de", "fr", "es", "ru", "pl", "it", "cs"];
+  const OG_LOCALES = {
+    ar: "ar_EG",
+    en: "en_US",
+    de: "de_DE",
+    fr: "fr_FR",
+    es: "es_ES",
+    ru: "ru_RU",
+    pl: "pl_PL",
+    it: "it_IT",
+    cs: "cs_CZ"
+  };
 
   let currentLang = getSavedLanguage();
   let currentTheme = getSavedTheme();
@@ -17,7 +29,10 @@
   const headerEl = document.getElementById("siteHeader");
   const navMenu = document.getElementById("navMenu");
   const menuToggle = document.getElementById("menuToggle");
+  const langDropdown = document.getElementById("langDropdown");
   const langToggleBtn = document.getElementById("langToggle");
+  const langMenu = document.getElementById("langMenu");
+  const currentLangLabel = document.getElementById("currentLangLabel");
   const themeToggleBtn = document.getElementById("themeToggle");
   const themeToggleText = document.getElementById("themeToggleText");
   const backToTopBtn = document.getElementById("backToTop");
@@ -29,29 +44,78 @@
   /* ========================================================================
      1. Language & RTL/LTR Management
      ======================================================================== */
+  function isSupportedLang(lang) {
+    return typeof lang === "string" && SUPPORTED_LANGS.includes(lang);
+  }
+
   function getSavedLanguage() {
     try {
+      const urlLang = new URLSearchParams(window.location.search).get("lang");
+      if (urlLang) {
+        const normalized = urlLang.trim().toLowerCase();
+        if (isSupportedLang(normalized)) {
+          localStorage.setItem(STORAGE_LANG_KEY, normalized);
+          return normalized;
+        }
+      }
       const saved = localStorage.getItem(STORAGE_LANG_KEY);
-      return saved === "en" || saved === "ar" ? saved : "ar";
+      return isSupportedLang(saved) ? saved : "ar";
     } catch (_err) {
       return "ar";
     }
   }
 
+  function setMetaContent(selector, value) {
+    if (!value) return;
+    const el = document.querySelector(selector);
+    if (el) el.setAttribute("content", value);
+  }
+
+  function closeLangMenu() {
+    if (!langDropdown || !langToggleBtn || !langMenu) return;
+    langDropdown.classList.remove("is-open");
+    langToggleBtn.setAttribute("aria-expanded", "false");
+    langMenu.hidden = true;
+  }
+
+  function toggleLangMenu(forceState) {
+    if (!langDropdown || !langToggleBtn || !langMenu) return;
+    const shouldOpen = typeof forceState === "boolean" ? forceState : langMenu.hidden;
+    langDropdown.classList.toggle("is-open", shouldOpen);
+    langToggleBtn.setAttribute("aria-expanded", String(shouldOpen));
+    langMenu.hidden = !shouldOpen;
+  }
+
   function applyLanguage(lang) {
-    currentLang = lang === "en" ? "en" : "ar";
-    const dict = window.TRANSLATIONS[currentLang];
+    currentLang = isSupportedLang(lang) ? lang : "ar";
+    const dict = window.TRANSLATIONS[currentLang] || window.TRANSLATIONS.en || window.TRANSLATIONS.ar;
     if (!dict) return;
 
     htmlEl.setAttribute("lang", currentLang);
     htmlEl.setAttribute("dir", currentLang === "ar" ? "rtl" : "ltr");
     document.title = dict.pageTitle;
+    setMetaContent('meta[name="description"]', dict.metaDesc);
+    setMetaContent('meta[property="og:title"]', dict.pageTitle);
+    setMetaContent('meta[property="og:description"]', dict.metaDesc);
+    setMetaContent('meta[property="og:locale"]', OG_LOCALES[currentLang] || "en_US");
+    setMetaContent('meta[name="twitter:title"]', dict.pageTitle);
+    setMetaContent('meta[name="twitter:description"]', dict.metaDesc);
 
     try {
       localStorage.setItem(STORAGE_LANG_KEY, currentLang);
     } catch (_err) {
       // Ignore storage restrictions
     }
+
+    if (currentLangLabel) {
+      currentLangLabel.textContent = currentLang.toUpperCase();
+    }
+
+    document.querySelectorAll(".lang-option[data-lang]").forEach((opt) => {
+      const isSelected = opt.getAttribute("data-lang") === currentLang;
+      opt.classList.toggle("is-active", isSelected);
+      opt.setAttribute("aria-selected", String(isSelected));
+    });
 
     // Update text content
     document.querySelectorAll("[data-i18n]").forEach((el) => {
@@ -75,6 +139,7 @@
     renderTips();
     renderAwareness();
     updateThemeUI();
+    closeLangMenu();
   }
 
   /* ========================================================================
@@ -91,7 +156,7 @@
   }
 
   function updateThemeUI() {
-    const dict = window.TRANSLATIONS[currentLang];
+    const dict = window.TRANSLATIONS[currentLang] || window.TRANSLATIONS.en;
     const isDark = currentTheme === "dark";
     if (themeToggleBtn) {
       themeToggleBtn.setAttribute("aria-pressed", String(isDark));
@@ -119,10 +184,23 @@
   }
 
   if (langToggleBtn) {
-    langToggleBtn.addEventListener("click", () => {
-      applyLanguage(currentLang === "ar" ? "en" : "ar");
+    langToggleBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggleLangMenu();
     });
   }
+
+  document.querySelectorAll(".lang-option[data-lang]").forEach((opt) => {
+    opt.addEventListener("click", () => {
+      applyLanguage(opt.getAttribute("data-lang"));
+    });
+  });
+
+  document.addEventListener("click", (e) => {
+    if (langDropdown && !langDropdown.contains(e.target)) {
+      closeLangMenu();
+    }
+  });
 
   /* ========================================================================
      2. Sticky Header, Mobile Drawer & Scroll Spy
@@ -257,6 +335,11 @@
     return el;
   }
 
+  function getLocalizedValue(obj) {
+    if (!obj) return "";
+    return obj[currentLang] || obj.en || obj.ar || "";
+  }
+
   function renderVideos() {
     const grid = document.getElementById("videosGrid");
     if (!grid) return;
@@ -272,15 +355,15 @@
       player.controls = true;
       player.preload = "metadata";
       player.playsInline = true;
-      player.setAttribute("aria-label", video.title[currentLang] || video.title.ar);
+      player.setAttribute("aria-label", getLocalizedValue(video.title));
       mediaWrap.appendChild(player);
 
       const body = createEl("div", "video-card__body");
       const meta = createEl("div", "video-card__meta");
-      meta.appendChild(createEl("span", "", video.category[currentLang] || video.category.ar));
+      meta.appendChild(createEl("span", "", getLocalizedValue(video.category)));
       meta.appendChild(createEl("span", "", video.duration || "REMEDOVA"));
-      const title = createEl("h3", "video-card__title", video.title[currentLang] || video.title.ar);
-      const desc = createEl("p", "video-card__desc", video.description[currentLang] || video.description.ar || "");
+      const title = createEl("h3", "video-card__title", getLocalizedValue(video.title));
+      const desc = createEl("p", "video-card__desc", getLocalizedValue(video.description));
       body.append(meta, title, desc);
       card.append(mediaWrap, body);
       grid.appendChild(card);
@@ -292,15 +375,15 @@
     if (!grid) return;
     grid.innerHTML = "";
 
-    const dict = window.TRANSLATIONS[currentLang];
+    const dict = window.TRANSLATIONS[currentLang] || window.TRANSLATIONS.en;
     (window.EDUCATION_ARTICLES || []).forEach((article) => {
       const card = createEl("article", "article-card");
-      card.appendChild(createEl("span", "article-card__tag", article.category[currentLang]));
-      card.appendChild(createEl("h3", "article-card__title", article.title[currentLang]));
-      card.appendChild(createEl("p", "article-card__excerpt", article.excerpt[currentLang]));
+      card.appendChild(createEl("span", "article-card__tag", getLocalizedValue(article.category)));
+      card.appendChild(createEl("h3", "article-card__title", getLocalizedValue(article.title)));
+      card.appendChild(createEl("p", "article-card__excerpt", getLocalizedValue(article.excerpt)));
 
       const footer = createEl("div", "article-card__footer");
-      footer.appendChild(createEl("span", "", article.readTime[currentLang]));
+      footer.appendChild(createEl("span", "", getLocalizedValue(article.readTime)));
 
       const readBtn = createEl("button", "btn btn--outline-medical btn--sm", dict.eduReadMore);
       readBtn.type = "button";
@@ -322,8 +405,8 @@
       card.appendChild(createEl("div", "tip-card__num", tip.num));
 
       const content = createEl("div");
-      content.appendChild(createEl("h3", "tip-card__title", tip.title[currentLang]));
-      content.appendChild(createEl("p", "tip-card__text", tip.text[currentLang]));
+      content.appendChild(createEl("h3", "tip-card__title", getLocalizedValue(tip.title)));
+      content.appendChild(createEl("p", "tip-card__text", getLocalizedValue(tip.text)));
 
       card.appendChild(content);
       grid.appendChild(card);
@@ -337,9 +420,9 @@
 
     (window.AWARENESS_CONTENT || []).forEach((item) => {
       const card = createEl("article", "article-card");
-      card.appendChild(createEl("span", "article-card__tag", item.tag[currentLang]));
-      card.appendChild(createEl("h3", "article-card__title", item.title[currentLang]));
-      card.appendChild(createEl("p", "article-card__excerpt", item.excerpt[currentLang]));
+      card.appendChild(createEl("span", "article-card__tag", getLocalizedValue(item.tag)));
+      card.appendChild(createEl("h3", "article-card__title", getLocalizedValue(item.title)));
+      card.appendChild(createEl("p", "article-card__excerpt", getLocalizedValue(item.excerpt)));
       grid.appendChild(card);
     });
   }
@@ -366,23 +449,22 @@
     const bodyEl = document.getElementById("articleModalBody");
     if (!titleEl || !bodyEl) return;
 
-    titleEl.textContent = article.title[currentLang];
+    titleEl.textContent = getLocalizedValue(article.title);
     bodyEl.innerHTML = "";
-    (article.content[currentLang] || []).forEach((para) => {
+    (article.content[currentLang] || article.content.en || []).forEach((para) => {
       bodyEl.appendChild(createEl("p", "", para));
     });
     openModal(articleModal);
   }
 
-  // Open Consultation Modal triggers
+  // Redirect Consultation Triggers to dedicated Request a Service page
   document.querySelectorAll("[data-open-consult]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const presetService = btn.getAttribute("data-preset-service");
-      const modalSelect = document.getElementById("modalService");
-      if (modalSelect && presetService) {
-        modalSelect.value = presetService;
-      }
-      openModal(consultModal);
+      const targetUrl = presetService
+        ? `request.html?service=${encodeURIComponent(presetService)}`
+        : "request.html?service=consultation";
+      window.location.href = targetUrl;
     });
   });
 
@@ -405,37 +487,109 @@
     if (e.key === "Escape") {
       document.querySelectorAll(".modal.is-open").forEach(closeModal);
       toggleMobileMenu(true);
+      closeLangMenu();
     }
   });
 
   /* ========================================================================
-     6. Forms Handling (Main Contact, Modal Consultation, Add Video)
+     6. Forms Handling (Backend API Integration)
      ======================================================================== */
   function setupBookingForm(formId, feedbackId) {
     const form = document.getElementById(formId);
     const feedback = document.getElementById(feedbackId);
     if (!form || !feedback) return;
 
-    form.addEventListener("submit", (e) => {
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const dict = window.TRANSLATIONS[currentLang];
+      const dict = window.TRANSLATIONS[currentLang] || {};
 
       const name = form.querySelector('[name="fullName"]').value.trim();
+      const organization = (form.querySelector('[name="organization"]')?.value || "").trim();
       const phone = form.querySelector('[name="phone"]').value.trim();
+      const email = (form.querySelector('[name="email"]')?.value || "").trim();
       const service = form.querySelector('[name="service"]').value;
+      const preferredDate = (form.querySelector('[name="preferredDate"]')?.value || "").trim();
       const message = form.querySelector('[name="message"]').value.trim();
+      const source = formId === "consultForm" ? "consult-modal" : "quick-contact";
 
       feedback.classList.remove("is-success", "is-error");
 
-      if (!name || !phone || !service || !message) {
+      if (name.length < 2 || phone.length < 6 || !service || message.length < 5) {
         feedback.textContent = dict.formError;
         feedback.classList.add("is-error");
         return;
       }
 
-      feedback.textContent = dict.formSuccess;
-      feedback.classList.add("is-success");
-      form.reset();
+      const submitBtn = form.querySelector('[type="submit"]');
+      if (submitBtn) submitBtn.disabled = true;
+
+      try {
+        let savedRefId = "";
+        if (window.REMEDOVA_DB_READY) {
+          await window.REMEDOVA_DB_READY;
+        }
+        if (window.REMEDOVA_DB) {
+          const refId = window.REMEDOVA_DB.generateReferenceId();
+          const saved = await window.REMEDOVA_DB.saveRequest({
+            referenceId: refId,
+            source,
+            fullName: name,
+            organization,
+            phone,
+            email,
+            service,
+            startDate: preferredDate,
+            requirements: message,
+            preferredContact: email ? "Email" : "Phone"
+          });
+          savedRefId = (saved && saved.referenceId) || refId;
+        }
+
+        // Best-effort secondary notification to Express email endpoint
+        try {
+          const res = await fetch("/api/service-requests", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              source,
+              fullName: name,
+              organization,
+              phone,
+              email,
+              service,
+              startDate: preferredDate,
+              requirements: message
+            })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!savedRefId && res.ok && data.ok) {
+            savedRefId = data.referenceId || "";
+          }
+        } catch (_notifyErr) {
+          // Do not block confirmed Firestore persistence if outbound email is not configured
+        }
+
+        if (!savedRefId) {
+          throw new Error(dict.formError || "Submission failed.");
+        }
+
+        feedback.textContent = `${dict.formSuccess} (${savedRefId})`;
+        feedback.classList.add("is-success");
+        form.reset();
+      } catch (err) {
+        let msg = (err && err.message) || "";
+        if (msg.startsWith("{")) {
+          try {
+            msg = JSON.parse(msg).error || "";
+          } catch (_ignore) {
+            msg = "";
+          }
+        }
+        feedback.textContent = msg || dict.formError;
+        feedback.classList.add("is-error");
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
     });
   }
 

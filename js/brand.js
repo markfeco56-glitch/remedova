@@ -8,12 +8,10 @@
 
   var LAYERS = 14;
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-  var desktop = window.matchMedia("(min-width: 769px)");
   var logos = Array.prototype.slice.call(document.querySelectorAll("[data-logo3d]"));
-  var observer = null;
 
   function allow3d() {
-    return desktop.matches && !reduce.matches;
+    return !reduce.matches;
   }
 
   function img(src) {
@@ -60,15 +58,12 @@
     el.style.setProperty("--mask", 'url("' + new URL(front, document.baseURI).href + '")');
     el.appendChild(scene);
     el.classList.add("is-3d");
-
-    if (observer) observer.observe(el);
   }
 
   function destroy(el) {
     var scene = el.querySelector(".logo3d__scene");
     if (scene) scene.remove();
     el.classList.remove("is-3d", "is-paused");
-    if (observer) observer.unobserve(el);
   }
 
   function sync() {
@@ -78,19 +73,9 @@
     });
   }
 
-  if ("IntersectionObserver" in window) {
-    observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        entry.target.classList.toggle("is-paused", !entry.isIntersecting);
-      });
-    }, { threshold: 0.05 });
-  }
-
   sync();
-  [desktop, reduce].forEach(function (mq) {
-    if (mq.addEventListener) mq.addEventListener("change", sync);
-    else if (mq.addListener) mq.addListener(sync);
-  });
+  if (reduce.addEventListener) reduce.addEventListener("change", sync);
+  else if (reduce.addListener) reduce.addListener(sync);
 
   /* ---------- Loading screen (first visit per browser session) ---------- */
   var loader = document.getElementById("brandLoader");

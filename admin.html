@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="REMEDOVA Medical Services — Secure Operations & Administration Dashboard.">
+  <title>Admin Dashboard | REMEDOVA</title>
+  <meta name="theme-color" content="#0A2240">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/logo/favicon-64.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="portal-page">
+
+  <header class="site-header" id="siteHeader">
+    <div class="container navbar">
+      <a href="index.html#home" class="brand" aria-label="REMEDOVA Medical Services">
+        <img class="brand__mark" src="assets/logo/remedova-mark.webp" alt="" width="59" height="54">
+        <span class="brand__text">
+          <span class="brand__name">REMEDOVA</span>
+          <span class="brand__tagline">OPERATIONS ADMIN</span>
+        </span>
+      </a>
+
+      <nav aria-label="Main Navigation">
+        <ul class="nav-menu">
+          <li><a href="index.html#home" class="nav-link">Website</a></li>
+          <li><a href="request.html" class="nav-link">Request Form</a></li>
+          <li><a href="account.html" class="nav-link">Account</a></li>
+          <li><a href="admin.html" class="nav-link is-active">Admin Dashboard</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="theme-switch" id="adminThemeToggle" aria-label="Toggle Dark Mode">
+          <span id="adminThemeLabel">Dark</span>
+        </button>
+        <button type="button" class="nav-auth-link" id="adminSignOutBtn" hidden>Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="portal-hero">
+    <div class="container portal-hero__inner">
+      <div>
+        <h1 class="portal-hero__title">REMEDOVA Operations &amp; Admin Dashboard</h1>
+        <p class="portal-hero__sub">Manage corporate service requests, registered accounts, administrator roles, published content, private attachments, and audit activity logs.</p>
+      </div>
+      <div class="portal-hero__actions">
+        <span class="role-badge role-badge--admin" id="adminEmailBadge" hidden>Verified Admin</span>
+        <button type="button" class="btn btn--outline-white btn--sm" id="adminRefreshBtn" hidden>Refresh Data</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="container portal-main">
+    <div id="adminAlert" class="portal-banner portal-banner--info" hidden role="alert" aria-live="polite"></div>
+
+    <!-- Loading -->
+    <div id="adminLoading" class="portal-card" style="text-align:center;">
+      <p>Verifying administrator credentials...</p>
+    </div>
+
+    <!-- Access Denied / Sign-In Gate -->
+    <div id="adminDenied" class="auth-shell" hidden>
+      <div class="portal-card">
+        <div class="auth-brand-top">
+          <img src="assets/logo/remedova-mark.webp" alt="REMEDOVA">
+          <div>
+            <h2 class="portal-card__title" id="deniedTitle">Administrator Access Required</h2>
+            <p class="portal-card__sub" id="deniedSub">Only authorized REMEDOVA administrators can view or modify operational data.</p>
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+          <button type="button" class="auth-google-btn" id="adminGoogleLoginBtn">Sign in with Google</button>
+          <a href="account.html" class="btn btn--outline-medical" style="width:100%;text-align:center;">Go to Account Portal</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Admin Workspace -->
+    <div id="adminWorkspace" hidden>
+      <!-- KPI Overview -->
+      <section class="kpi-grid" aria-label="Real-Time Database Statistics">
+        <article class="kpi-card kpi-card--navy">
+          <div class="kpi-card__label">Total Service Requests</div>
+          <div class="kpi-card__value" id="kpiTotalRequests">0</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-card__label">New / Pending</div>
+          <div class="kpi-card__value" id="kpiNewRequests">0</div>
+        </article>
+        <article class="kpi-card kpi-card--teal">
+          <div class="kpi-card__label">In Review / Active</div>
+          <div class="kpi-card__value" id="kpiActiveRequests">0</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-card__label">Registered Users</div>
+          <div class="kpi-card__value" id="kpiUsers">0</div>
+        </article>
+        <article class="kpi-card kpi-card--teal">
+          <div class="kpi-card__label">CMS Content Items</div>
+          <div class="kpi-card__value" id="kpiContent">0</div>
+        </article>
+        <article class="kpi-card kpi-card--navy">
+          <div class="kpi-card__label">Private Files</div>
+          <div class="kpi-card__value" id="kpiFiles">0</div>
+        </article>
+      </section>
+
+      <!-- Tabs -->
+      <div class="admin-tabs" role="tablist">
+        <button type="button" class="admin-tab is-active" data-admin-tab="requests">Service Requests</button>
+        <button type="button" class="admin-tab" data-admin-tab="users">Users &amp; Roles</button>
+        <button type="button" class="admin-tab" data-admin-tab="content">Content Manager</button>
+        <button type="button" class="admin-tab" data-admin-tab="files">Files &amp; Attachments</button>
+        <button type="button" class="admin-tab" data-admin-tab="logs">Activity Logs</button>
+      </div>
+
+      <!-- TAB 1: Service Requests -->
+      <section class="admin-panel is-active portal-card" data-admin-panel="requests">
+        <div class="admin-toolbar">
+          <div class="admin-toolbar__filters">
+            <input type="search" id="reqSearchInput" class="form-control admin-search" placeholder="Search name, company, ref, email...">
+            <select id="reqStatusFilter" class="form-control" aria-label="Filter by status">
+              <option value="all">All Statuses</option>
+              <option value="new">New</option>
+              <option value="in_review">In Review</option>
+              <option value="contacted">Contacted</option>
+              <option value="approved">Approved</option>
+              <option value="completed">Completed</option>
+              <option value="archived">Archived</option>
+            </select>
+            <select id="reqServiceFilter" class="form-control" aria-label="Filter by service">
+              <option value="all">All Divisions</option>
+              <option value="sports-events">Sports Medicine &amp; Events</option>
+              <option value="hotel-tourism">Hotel &amp; Tourism Healthcare</option>
+              <option value="clinic-management">Medical Clinic Management</option>
+              <option value="construction">Construction Sites</option>
+              <option value="oil-gas">Oil &amp; Gas Sector</option>
+              <option value="consultation">General Consultation</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn--outline-medical btn--sm" id="loadMoreReqBtn" hidden>Load More</button>
+        </div>
+
+        <div id="requestsTableWrap">
+          <div class="empty-state">Loading service requests...</div>
+        </div>
+      </section>
+
+      <!-- TAB 2: Users & Roles -->
+      <section class="admin-panel portal-card" data-admin-panel="users">
+        <div class="admin-toolbar">
+          <input type="search" id="userSearchInput" class="form-control admin-search" placeholder="Search users by name, email, organization...">
+          <span class="portal-card__sub" id="usersCountNote">0 accounts</span>
+        </div>
+        <div id="usersTableWrap">
+          <div class="empty-state">Loading registered users...</div>
+        </div>
+      </section>
+
+      <!-- TAB 3: Content Manager (CMS) -->
+      <section class="admin-panel portal-card" data-admin-panel="content">
+        <div class="admin-toolbar">
+          <div class="admin-toolbar__filters">
+            <input type="search" id="contentSearchInput" class="form-control admin-search" placeholder="Search content items...">
+            <select id="contentStatusFilter" class="form-control" aria-label="Filter content status">
+              <option value="all">All Statuses</option>
+              <option value="published">Published</option>
+              <option value="draft">Draft</option>
+            </select>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+            <button type="button" class="btn btn--outline-medical btn--sm" id="seedContentBtn">Import Default Guides</button>
+            <button type="button" class="btn btn--primary btn--sm" id="newContentBtn">+ New Content Item</button>
+          </div>
+        </div>
+        <div id="contentTableWrap">
+          <div class="empty-state">Loading content items...</div>
+        </div>
+      </section>
+
+      <!-- TAB 4: Files & Attachments -->
+      <section class="admin-panel portal-card" data-admin-panel="files">
+        <div class="portal-card__head">
+          <div>
+            <h2 class="portal-card__title">Private Uploaded Attachments</h2>
+            <p class="portal-card__sub">Stored securely outside public web paths; downloads require verified owner or administrator tokens.</p>
+          </div>
+        </div>
+        <div id="filesTableWrap">
+          <div class="empty-state">Loading file records...</div>
+        </div>
+      </section>
+
+      <!-- TAB 5: Activity Logs -->
+      <section class="admin-panel portal-card" data-admin-panel="logs">
+        <div class="portal-card__head">
+          <div>
+            <h2 class="portal-card__title">Immutable Admin Audit Logs</h2>
+            <p class="portal-card__sub">Append-only operational trail recording request reviews, role changes, CMS edits, and file deletions.</p>
+          </div>
+        </div>
+        <div id="logsTableWrap">
+          <div class="empty-state">Loading activity logs...</div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Service Request Detail Modal -->
+  <div class="modal" id="reqDetailModal" aria-hidden="true" role="dialog" aria-labelledby="reqDetailTitle">
+    <div class="modal__dialog" style="max-width:740px;">
+      <div class="modal__header">
+        <div>
+          <h3 class="modal__title" id="reqDetailTitle">Service Request Details</h3>
+          <p class="modal__sub" id="reqDetailSub">—</p>
+        </div>
+        <button type="button" class="modal__close" data-close-admin-modal="reqDetailModal" aria-label="Close">✕</button>
+      </div>
+      <div id="reqDetailMeta" class="portal-modal-grid"></div>
+      <div class="portal-kv" style="margin-bottom:1rem;">
+        <div class="portal-kv__label">Requirements / Message</div>
+        <div class="portal-kv__val" id="reqDetailBody" style="white-space:pre-wrap;">—</div>
+      </div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label" for="reqDetailStatus">Workflow Status</label>
+          <select id="reqDetailStatus" class="form-control">
+            <option value="new">New</option>
+            <option value="in_review">In Review</option>
+            <option value="contacted">Contacted</option>
+            <option value="approved">Approved</option>
+            <option value="completed">Completed</option>
+            <option value="archived">Archived</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Attachment</label>
+          <div id="reqDetailAttachment">—</div>
+        </div>
+        <div class="form-group form-group--full">
+          <label class="form-label" for="reqDetailNotes">Internal Admin Notes</label>
+          <textarea id="reqDetailNotes" class="form-control" rows="3" maxlength="2000" placeholder="Add coordination notes, assigned director, or follow-up details..."></textarea>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:0.75rem;margin-top:1.15rem;">
+        <div id="reqDeleteConfirmWrap" style="display:flex;gap:0.5rem;align-items:center;">
+          <button type="button" class="btn btn--danger btn--sm" id="reqDeleteBtn">Delete Request</button>
+          <button type="button" class="btn btn--outline-medical btn--sm" id="reqDeleteCancelBtn" hidden>Cancel</button>
+        </div>
+        <button type="button" class="btn btn--primary" id="reqSaveBtn">Save Status &amp; Notes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CMS Editor Modal -->
+  <div class="modal" id="contentModal" aria-hidden="true" role="dialog" aria-labelledby="contentModalTitle">
+    <div class="modal__dialog" style="max-width:780px;">
+      <div class="modal__header">
+        <h3 class="modal__title" id="contentModalTitle">Create Content Item</h3>
+        <button type="button" class="modal__close" data-close-admin-modal="contentModal" aria-label="Close">✕</button>
+      </div>
+      <form id="contentForm" novalidate>
+        <input type="hidden" id="cmsId">
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label" for="cmsKind">Content Type</label>
+            <select id="cmsKind" class="form-control">
+              <option value="article">Article / Guide</option>
+              <option value="tip">Health Tip</option>
+              <option value="awareness">Awareness Notice</option>
+              <option value="announcement">Corporate Announcement</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cmsStatus">Publication Status</label>
+            <select id="cmsStatus" class="form-control">
+              <option value="draft">Draft (Admin Only)</option>
+              <option value="published">Published (Public)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cmsSlug">URL Slug (lowercase, hyphens)</label>
+            <input type="text" id="cmsSlug" class="form-control" required maxlength="100" placeholder="heat-safety-guide">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cmsSortOrder">Sort Order / Read Time</label>
+            <div style="display:flex;gap:0.5rem;">
+              <input type="number" id="cmsSortOrder" class="form-control" value="10" min="0" max="10000" style="width:100px;">
+              <input type="text" id="cmsReadTime" class="form-control" value="3 min read" maxlength="40">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cmsCatEn">Category (EN) *</label>
+            <input type="text" id="cmsCatEn" class="form-control" required maxlength="80" placeholder="Occupational Health">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cmsCatAr">Category (AR) *</label>
+            <input type="text" id="cmsCatAr" class="form-control" dir="rtl" required maxlength="80" placeholder="الطب المهني">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cmsTitleEn">Title (EN) *</label>
+            <input type="text" id="cmsTitleEn" class="form-control" required maxlength="200">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cmsTitleAr">Title (AR) *</label>
+            <input type="text" id="cmsTitleAr" class="form-control" dir="rtl" required maxlength="200">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cmsExcerptEn">Excerpt (EN)</label>
+            <textarea id="cmsExcerptEn" class="form-control" rows="2" maxlength="600"></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cmsExcerptAr">Excerpt (AR)</label>
+            <textarea id="cmsExcerptAr" class="form-control" dir="rtl" rows="2" maxlength="600"></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cmsBodyEn">Body (EN)</label>
+            <textarea id="cmsBodyEn" class="form-control" rows="4" maxlength="8000"></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cmsBodyAr">Body (AR)</label>
+            <textarea id="cmsBodyAr" class="form-control" dir="rtl" rows="4" maxlength="8000"></textarea>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:0.75rem;margin-top:1.1rem;">
+          <button type="button" class="btn btn--outline-medical" data-close-admin-modal="contentModal">Cancel</button>
+          <button type="submit" class="btn btn--primary" id="cmsSaveBtn">Save Content Item</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>
